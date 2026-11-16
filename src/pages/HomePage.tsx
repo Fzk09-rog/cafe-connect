@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { QrCode, UserPlus, Gift, BellRing, ArrowRight } from 'lucide-react'
-import { sampleCafes } from '../lib/demoCafes'
+import { listDemoCafes } from '../lib/api'
+import { isSupabaseConfigured } from '../lib/supabase'
 
 const steps = [
   {
@@ -21,6 +23,23 @@ const steps = [
 ]
 
 export default function HomePage() {
+  const [cafes, setCafes] = useState<{ slug: string; name: string }[]>([])
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return
+    let cancelled = false
+    listDemoCafes()
+      .then((list) => {
+        if (!cancelled) setCafes(list)
+      })
+      .catch(() => {
+        // The homepage still works without the sample list.
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   return (
     <div>
       <section className="mx-auto max-w-5xl px-4 pb-12 pt-12 sm:px-6 sm:pt-20">
@@ -69,24 +88,28 @@ export default function HomePage() {
           </p>
         </div>
 
-        <h2 className="mb-4 mt-10 text-xl font-semibold">Sample café pages</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {sampleCafes.map((cafe) => (
-            <Link
-              key={cafe.slug}
-              to={`/cafe/${cafe.slug}`}
-              className="surface flex items-center justify-between transition hover:-translate-y-0.5"
-            >
-              <span>
-                <span className="block font-display text-lg font-semibold text-coffee-900">
-                  {cafe.name}
-                </span>
-                <span className="text-sm text-charcoal/65">/cafe/{cafe.slug}</span>
-              </span>
-              <ArrowRight size={18} className="text-coffee-600" />
-            </Link>
-          ))}
-        </div>
+        {cafes.length > 0 && (
+          <>
+            <h2 className="mb-4 mt-10 text-xl font-semibold">Sample café pages</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {cafes.map((cafe) => (
+                <Link
+                  key={cafe.slug}
+                  to={`/cafe/${cafe.slug}`}
+                  className="surface flex items-center justify-between transition hover:-translate-y-0.5"
+                >
+                  <span>
+                    <span className="block font-display text-lg font-semibold text-coffee-900">
+                      {cafe.name}
+                    </span>
+                    <span className="text-sm text-charcoal/65">/cafe/{cafe.slug}</span>
+                  </span>
+                  <ArrowRight size={18} className="text-coffee-600" />
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
       </section>
     </div>
   )

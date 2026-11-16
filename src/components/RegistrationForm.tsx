@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Info } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 
 export interface RegistrationInput {
   name: string
   phone: string
   email: string
   marketingConsent: boolean
+  privacyConsent: boolean
 }
 
 interface RegistrationFormProps {
   cafeName: string
-  onSubmit: (data: RegistrationInput) => void
+  // Return an error message to show, or null when everything worked.
+  onSubmit: (data: RegistrationInput) => Promise<string | null>
 }
 
 interface FormErrors {
@@ -28,6 +30,8 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
   const [privacy, setPrivacy] = useState(false)
   const [marketing, setMarketing] = useState(false)
   const [errors, setErrors] = useState<FormErrors>({})
+  const [submitting, setSubmitting] = useState(false)
+  const [serverError, setServerError] = useState<string | null>(null)
 
   function validate(): FormErrors {
     const next: FormErrors = {}
@@ -50,17 +54,24 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
     return next
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault()
+    if (submitting) return
+    setServerError(null)
     const found = validate()
     setErrors(found)
     if (Object.keys(found).length > 0) return
-    onSubmit({
+
+    setSubmitting(true)
+    const problem = await onSubmit({
       name: name.trim(),
       phone: phone.trim(),
       email: email.trim(),
       marketingConsent: marketing,
+      privacyConsent: privacy,
     })
+    setSubmitting(false)
+    if (problem) setServerError(problem)
   }
 
   return (
@@ -144,14 +155,21 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
         </label>
       </div>
 
-      <button type="submit" className="btn-primary w-full">
-        Preview my membership card
-      </button>
+      {serverError && (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+          {serverError}
+        </p>
+      )}
 
-      <p className="flex items-start gap-2 text-xs text-charcoal/60">
-        <Info size={14} className="mt-0.5 shrink-0" />
-        Preview mode: nothing is saved yet. Real registration will be switched on in Phase 2.
-      </p>
+      <button type="submit" className="btn-primary w-full" disabled={submitting}>
+        {submitting ? (
+          <>
+            <Loader2 size={16} className="animate-spin" /> Creating your card…
+          </>
+        ) : (
+          'Join and get my card'
+        )}
+      </button>
     </form>
   )
 }

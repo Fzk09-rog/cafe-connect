@@ -1,0 +1,17 @@
+import { createClient } from '@supabase/supabase-js'
+
+const url = import.meta.env.VITE_SUPABASE_URL
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+
+// True only when both values were provided at build time.
+export const isSupabaseConfigured = Boolean(url && key)
+
+// The publishable key is safe to use in the browser: what it can do is
+// limited by the Row Level Security rules in the database.
+export const supabase = createClient(url ?? 'http://localhost', key ?? 'not-configured', {
+  auth: {
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false,
+  },
+})
