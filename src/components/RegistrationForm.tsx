@@ -135,8 +135,16 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
             onChange={(e) => setPrivacy(e.target.checked)}
           />
           <span>
-            I agree that {cafeName} may store my details to run my membership. I can ask for my
-            data to be deleted at any time.
+            I agree that {cafeName} may store my details to run my membership, as described in the{' '}
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-coffee-600 underline"
+            >
+              privacy notice
+            </a>
+            . I can delete my data at any time.
           </span>
         </label>
         {errors.privacy && <p className="text-sm text-red-700">{errors.privacy}</p>}

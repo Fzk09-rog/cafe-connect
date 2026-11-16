@@ -22,7 +22,12 @@ export default function SiteLayout() {
       <footer className="border-t border-sand/60 bg-beige/50">
         <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-sm text-coffee-700/80 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span>© {new Date().getFullYear()} CafeConnect</span>
-          <span>Made for cafés in Bengaluru and beyond.</span>
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link to="/privacy" className="underline">
+              Privacy notice
+            </Link>
+            <span>Made for cafés in Bengaluru and beyond.</span>
+          </span>
         </div>
       </footer>
     </div>

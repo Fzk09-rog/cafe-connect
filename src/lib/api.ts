@@ -27,8 +27,10 @@ export interface MemberCard {
   membership_code: string
   customer_name: string
   cafe_name: string
+  cafe_slug: string
   stamps: number
   stamps_required: number
+  marketing_consent: boolean
 }
 
 export type RegisterResult =
@@ -42,6 +44,10 @@ export type RegisterResult =
       access_token: string
     }
   | { status: 'already_registered'; cafe_name: string }
+  | { status: 'error'; code: string }
+
+export type RecoverResult =
+  | ({ status: 'recovered'; access_token: string } & MemberCard)
   | { status: 'error'; code: string }
 
 export interface RegisterParams {
@@ -99,6 +105,37 @@ export async function registerMember(params: RegisterParams): Promise<RegisterRe
   return data as unknown as RegisterResult
 }
 
+export async function recoverCard(params: {
+  slug: string
+  code: string
+  phone: string
+  email: string
+}): Promise<RecoverResult> {
+  const { data, error } = await supabase.rpc('recover_card', {
+    p_slug: params.slug,
+    p_code: params.code,
+    p_phone: params.phone === '' ? null : params.phone,
+    p_email: params.email === '' ? null : params.email,
+  })
+  if (error) throw error
+  return data as unknown as RecoverResult
+}
+
+export async function deleteMyMembership(token: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc('delete_my_membership', { p_token: token })
+  if (error) throw error
+  return data === true
+}
+
+export async function setMarketingConsent(token: string, value: boolean): Promise<boolean> {
+  const { data, error } = await supabase.rpc('set_marketing_consent', {
+    p_token: token,
+    p_value: value,
+  })
+  if (error) throw error
+  return data === true
+}
+
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export async function getMyCard(token: string): Promise<MemberCard | null> {
@@ -147,6 +184,12 @@ export function messageForError(code: string): string {
       return 'That email address does not look right. Check it, or leave it empty.'
     case 'consent_required':
       return 'Please accept the privacy notice to continue.'
+    case 'invalid_code':
+      return 'Enter the membership ID shown on your card. It looks like CC-ABCD2345.'
+    case 'contact_required':
+      return 'Enter the mobile number or email you joined with.'
+    case 'not_found':
+      return 'We could not match those details. Check your membership ID and the phone or email you joined with.'
     case 'cafe_not_found':
       return 'This café could not be found.'
     case 'rate_limited':

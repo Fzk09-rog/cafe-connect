@@ -16,6 +16,8 @@ import { isSupabaseConfigured } from '../lib/supabase'
 import MembershipCard from '../components/MembershipCard'
 import RegistrationForm from '../components/RegistrationForm'
 import type { RegistrationInput } from '../components/RegistrationForm'
+import RecoverForm from '../components/RecoverForm'
+import CardTools from '../components/CardTools'
 import ComingSoon from '../components/ComingSoon'
 import NotFoundPage from './NotFoundPage'
 
@@ -27,14 +29,21 @@ export default function CafePage() {
   const [cafe, setCafe] = useState<Cafe | null>(null)
   const [offers, setOffers] = useState<CafeOffer[]>([])
   const [card, setCard] = useState<MemberCard | null>(null)
+  const [token, setToken] = useState<string | null>(null)
   const [alreadyRegistered, setAlreadyRegistered] = useState(false)
+  const [showRecover, setShowRecover] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [shareMessage, setShareMessage] = useState<string | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
     let cancelled = false
     setState('loading')
     setCard(null)
+    setToken(null)
     setAlreadyRegistered(false)
+    setShowRecover(false)
+    setNotice(null)
 
     async function load() {
       if (!slug || !isSupabaseConfigured) {
@@ -48,16 +57,18 @@ export default function CafePage() {
           setState('notfound')
           return
         }
-        const [offerList, token] = [await fetchOffers(found.id), loadSavedToken(found.slug)]
+        const offerList = await fetchOffers(found.id)
+        const savedToken = loadSavedToken(found.slug)
         let savedCard: MemberCard | null = null
-        if (token) {
-          savedCard = await getMyCard(token)
+        if (savedToken) {
+          savedCard = await getMyCard(savedToken)
           if (!savedCard) forgetToken(found.slug)
         }
         if (cancelled) return
         setCafe(found)
         setOffers(offerList)
         setCard(savedCard)
+        setToken(savedCard ? savedToken : null)
         setState('ready')
       } catch {
         if (!cancelled) setState('error')
@@ -103,14 +114,18 @@ export default function CafePage() {
       const result = await registerMember({ slug: currentCafe.slug, ...data })
       if (result.status === 'created') {
         saveToken(currentCafe.slug, result.access_token)
+        setToken(result.access_token)
         setCard({
           membership_code: result.membership_code,
           customer_name: result.customer_name,
           cafe_name: result.cafe_name,
+          cafe_slug: currentCafe.slug,
           stamps: result.stamps,
           stamps_required: result.stamps_required,
+          marketing_consent: data.marketingConsent,
         })
         setAlreadyRegistered(false)
+        setNotice(null)
         return null
       }
       if (result.status === 'already_registered') {
@@ -123,9 +138,45 @@ export default function CafePage() {
     }
   }
 
+  const handleRecovered = (recovered: MemberCard, newToken: string) => {
+    saveToken(currentCafe.slug, newToken)
+    setToken(newToken)
+    setCard(recovered)
+    setShowRecover(false)
+    setAlreadyRegistered(false)
+    setNotice(null)
+  }
+
   const removeCardFromDevice = () => {
     forgetToken(currentCafe.slug)
     setCard(null)
+    setToken(null)
+  }
+
+  const handleDeleted = () => {
+    setCard(null)
+    setToken(null)
+    setNotice('Your membership and data have been deleted.')
+  }
+
+  const shareCafe = async () => {
+    const url = `${window.location.origin}/cafe/${currentCafe.slug}`
+    setShareMessage(null)
+    try {
+      if (typeof navigator.share === 'function') {
+        await navigator.share({
+          title: currentCafe.name,
+          text: `Join the ${currentCafe.name} membership`,
+          url,
+        })
+        return
+      }
+      await navigator.clipboard.writeText(url)
+      setShareMessage('Link copied!')
+    } catch {
+      // The person closed the share sheet, or copying was blocked. Show the link instead.
+      setShareMessage(url)
+    }
   }
 
   return (
@@ -144,44 +195,79 @@ export default function CafePage() {
       </section>
 
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
+        {notice && (
+          <p role="status" className="rounded-2xl bg-beige px-4 py-3 text-sm text-coffee-700">
+            {notice}
+          </p>
+        )}
+
         {card ? (
-          <section className="space-y-4">
-            <h2 className="text-2xl font-semibold">Your membership card</h2>
-            <MembershipCard
-              cafeName={card.cafe_name}
-              customerName={card.customer_name}
-              membershipId={card.membership_code}
-              stamps={card.stamps}
-              stampsRequired={card.stamps_required}
+          <>
+            <section className="space-y-4">
+              <h2 className="text-2xl font-semibold">Your membership card</h2>
+              <MembershipCard
+                cafeName={card.cafe_name}
+                customerName={card.customer_name}
+                membershipId={card.membership_code}
+                stamps={card.stamps}
+                stampsRequired={card.stamps_required}
+              />
+              <p className="flex items-start gap-2 text-sm text-charcoal/65">
+                <ShieldCheck size={16} className="mt-0.5 shrink-0" />
+                Your card is saved in this browser. Show your membership ID at the counter to
+                collect stamps.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <ComingSoon>Add to Apple Wallet</ComingSoon>
+                <ComingSoon>Add to Google Wallet</ComingSoon>
+                <button type="button" className="btn-secondary" onClick={removeCardFromDevice}>
+                  Remove card from this device
+                </button>
+              </div>
+            </section>
+            <CardTools
+              card={card}
+              token={token}
+              onConsentChanged={(value) =>
+                setCard((current) => (current ? { ...current, marketing_consent: value } : current))
+              }
+              onDeleted={handleDeleted}
             />
-            <p className="flex items-start gap-2 text-sm text-charcoal/65">
-              <ShieldCheck size={16} className="mt-0.5 shrink-0" />
-              Your card is saved in this browser. Show your membership ID at the counter to collect
-              stamps.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <ComingSoon>Add to Apple Wallet</ComingSoon>
-              <ComingSoon>Add to Google Wallet</ComingSoon>
-              <button type="button" className="btn-secondary" onClick={removeCardFromDevice}>
-                Remove card from this device
-              </button>
-            </div>
-          </section>
+          </>
+        ) : showRecover ? (
+          <RecoverForm
+            cafeName={currentCafe.name}
+            cafeSlug={currentCafe.slug}
+            onRecovered={handleRecovered}
+            onCancel={() => setShowRecover(false)}
+          />
         ) : alreadyRegistered ? (
           <section className="surface space-y-3">
             <h2 className="text-2xl font-semibold">You're already a member</h2>
             <p className="text-sm text-charcoal/75">
               Those details are already registered with {currentCafe.name}. To protect your
-              privacy, we can't show a card on a new device yet. Open this page on the phone or
-              browser you first joined with, or ask the café team for help.
+              privacy we don't show the card automatically. If you have your membership ID, you
+              can recover your card.
             </p>
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => setAlreadyRegistered(false)}
-            >
-              Try different details
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => {
+                  setAlreadyRegistered(false)
+                  setShowRecover(true)
+                }}
+              >
+                Recover my card
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setAlreadyRegistered(false)}
+              >
+                Try different details
+              </button>
+            </div>
           </section>
         ) : (
           <section className="surface">
@@ -190,6 +276,13 @@ export default function CafePage() {
               Get your digital membership card in a few seconds.
             </p>
             <RegistrationForm cafeName={currentCafe.name} onSubmit={handleRegister} />
+            <button
+              type="button"
+              className="mt-5 text-sm font-medium text-coffee-600 underline"
+              onClick={() => setShowRecover(true)}
+            >
+              Already a member on another phone? Recover your card
+            </button>
           </section>
         )}
 
@@ -251,9 +344,12 @@ export default function CafePage() {
         </section>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 text-sm text-charcoal/60">
-          <span className="inline-flex items-center gap-2">
-            <Share2 size={16} /> Sharing links arrives in Phase 3.
-          </span>
+          <div>
+            <button type="button" className="btn-secondary" onClick={shareCafe}>
+              <Share2 size={16} /> Share this café
+            </button>
+            {shareMessage && <p className="mt-2 break-all text-xs">{shareMessage}</p>}
+          </div>
           <Link to="/" className="text-coffee-600 underline">
             Powered by CafeConnect
           </Link>
