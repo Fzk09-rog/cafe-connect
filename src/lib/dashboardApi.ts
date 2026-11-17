@@ -258,3 +258,111 @@ export async function updateCafeFlags(
   if (error) throw error
   return (data ?? []).length > 0
 }
+
+// ---------- Owner: offers ----------
+export const OFFER_BUCKET = 'offer-images'
+export const OFFER_IMAGE_MAX_BYTES = 2 * 1024 * 1024
+export const OFFER_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
+export interface OwnerOffer {
+  id: string
+  title: string
+  description: string | null
+  image_url: string | null
+  starts_at: string | null
+  ends_at: string | null
+  is_published: boolean
+}
+
+export interface OfferInput {
+  title: string
+  description: string
+  image_url: string | null
+  starts_at: string | null
+  ends_at: string | null
+  is_published: boolean
+}
+
+export async function fetchOwnerOffers(cafeId: string): Promise<OwnerOffer[]> {
+  const { data, error } = await supabase
+    .from('offers')
+    .select('id,title,description,image_url,starts_at,ends_at,is_published')
+    .eq('cafe_id', cafeId)
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return (data as unknown as OwnerOffer[] | null) ?? []
+}
+
+function offerErrorMessage(code: string | undefined): string {
+  if (code === '23514') return 'Please check the details. The title, description, picture link and dates must be valid.'
+  if (code === '42501') return 'You do not have permission to change this offer.'
+  return 'Something went wrong. Please try again.'
+}
+
+// Returns an error message, or null when saved.
+export async function saveOffer(
+  cafeId: string,
+  offerId: string | null,
+  input: OfferInput,
+): Promise<string | null> {
+  const values = {
+    title: input.title,
+    description: input.description === '' ? null : input.description,
+    image_url: input.image_url,
+    starts_at: input.starts_at,
+    ends_at: input.ends_at,
+    is_published: input.is_published,
+  }
+  if (offerId === null) {
+    const { error } = await supabase.from('offers').insert({ cafe_id: cafeId, ...values })
+    return error ? offerErrorMessage(error.code) : null
+  }
+  const { data, error } = await supabase
+    .from('offers')
+    .update(values)
+    .eq('id', offerId)
+    .eq('cafe_id', cafeId)
+    .select('id')
+  if (error) return offerErrorMessage(error.code)
+  if ((data ?? []).length === 0) return offerErrorMessage('42501')
+  return null
+}
+
+export async function setOfferPublished(offerId: string, value: boolean): Promise<boolean> {
+  const { data, error } = await supabase
+    .from('offers')
+    .update({ is_published: value })
+    .eq('id', offerId)
+    .select('id')
+  if (error) throw error
+  return (data ?? []).length > 0
+}
+
+export async function deleteOffer(offerId: string): Promise<boolean> {
+  const { data, error } = await supabase.from('offers').delete().eq('id', offerId).select('id')
+  if (error) throw error
+  return (data ?? []).length > 0
+}
+
+export async function uploadOfferImage(cafeId: string, file: File): Promise<string> {
+  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg'
+  const path = `${cafeId}/${crypto.randomUUID()}.${ext}`
+  const { error } = await supabase.storage
+    .from(OFFER_BUCKET)
+    .upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: false })
+  if (error) throw error
+  return supabase.storage.from(OFFER_BUCKET).getPublicUrl(path).data.publicUrl
+}
+
+// Best effort: a leftover picture is harmless, so errors are ignored.
+export async function removeOfferImage(url: string | null): Promise<void> {
+  if (!url) return
+  const marker = `/${OFFER_BUCKET}/`
+  const index = url.indexOf(marker)
+  if (index < 0) return
+  try {
+    await supabase.storage.from(OFFER_BUCKET).remove([decodeURIComponent(url.slice(index + marker.length))])
+  } catch {
+    // Nothing to do.
+  }
+}

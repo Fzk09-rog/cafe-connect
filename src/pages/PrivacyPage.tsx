@@ -1,5 +1,10 @@
 import { Link } from 'react-router-dom'
-import { PRIVACY_CONTACT_EMAIL, PRIVACY_POLICY_UPDATED } from '../lib/config'
+import {
+  PRIVACY_CONTACT_EMAIL,
+  PRIVACY_POLICY_UPDATED,
+  SITE_ADDRESS,
+  SITE_NAME,
+} from '../lib/config'
 
 export default function PrivacyPage() {
   return (
@@ -11,9 +16,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-semibold">Who we are</h2>
           <p className="mt-2 text-sm leading-relaxed">
-            CafeConnect is a digital membership card service. When you join a café through a
-            CafeConnect page, that café runs your membership and CafeConnect provides the
-            technology behind it.
+            {SITE_NAME} ({SITE_ADDRESS}) runs this digital membership card. When you join, we keep
+            your details to run your membership.
           </p>
         </section>
 
@@ -43,7 +47,7 @@ export default function PrivacyPage() {
             <li>To create and show your membership card and collect your stamps.</li>
             <li>To let you recover your card if you change phones.</li>
             <li>
-              To send you offers and updates from the café, only if you ticked the separate
+              To send you offers and updates from {SITE_NAME}, only if you ticked the separate
               optional box. You can switch this off any time on your card page.
             </li>
           </ul>
@@ -52,16 +56,15 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-semibold">Who can see it</h2>
           <p className="mt-2 text-sm leading-relaxed">
-            Only the café you joined and the CafeConnect team can see your details. A café cannot
-            see another café's members. We do not sell your data. Our technology providers, such
-            as the database and hosting services we use, store it on our behalf.
+            Only the {SITE_NAME} team can see your details. We do not sell your data. Our technology
+            providers, such as the database and hosting services we use, store it on our behalf.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold">How long we keep it</h2>
           <p className="mt-2 text-sm leading-relaxed">
-            We keep your membership until you delete it or the café stops using CafeConnect.
+            We keep your membership until you delete it or the {SITE_NAME} loyalty programme ends.
           </p>
         </section>
 
@@ -89,7 +92,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-semibold">Children</h2>
           <p className="mt-2 text-sm leading-relaxed">
-            CafeConnect memberships are meant for people aged 18 and over. If you are under 18,
+            {SITE_NAME} memberships are meant for people aged 18 and over. If you are under 18,
             please ask a parent or guardian to join for you.
           </p>
         </section>

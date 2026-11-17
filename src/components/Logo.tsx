@@ -1,4 +1,5 @@
 import { Coffee } from 'lucide-react'
+import { SITE_NAME } from '../lib/config'
 
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -15,7 +16,7 @@ export default function Logo({ light = false }: { light?: boolean }) {
           light ? 'text-cream' : 'text-coffee-900'
         }`}
       >
-        CafeConnect
+        {SITE_NAME}
       </span>
     </span>
   )

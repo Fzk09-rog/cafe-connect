@@ -24,7 +24,7 @@ export default function CardLinkPage() {
           return
         }
         saveToken(card.cafe_slug, token)
-        navigate(`/cafe/${card.cafe_slug}`, { replace: true })
+        navigate('/', { replace: true })
       } catch {
         if (!cancelled) setFailed(true)
       }
@@ -48,7 +48,7 @@ export default function CardLinkPage() {
       <h1 className="text-3xl font-bold">This card link isn't valid</h1>
       <p className="mt-3 text-charcoal/75">
         It may have been replaced when the card was recovered on another phone, or the membership
-        was deleted. Open the café page and use "Recover your card".
+        was deleted. Open the home page and use "Recover your card".
       </p>
       <Link to="/" className="btn-primary mt-8">
         Back to home

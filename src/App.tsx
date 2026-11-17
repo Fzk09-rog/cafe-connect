@@ -1,13 +1,13 @@
-import { Routes, Route } from 'react-router-dom'
+import { Navigate, Routes, Route } from 'react-router-dom'
 import SiteLayout from './components/SiteLayout'
 import RequireAuth from './components/RequireAuth'
-import HomePage from './pages/HomePage'
 import CafePage from './pages/CafePage'
 import CardLinkPage from './pages/CardLinkPage'
 import PrivacyPage from './pages/PrivacyPage'
 import LoginPage from './pages/LoginPage'
 import DashboardRedirect from './pages/DashboardRedirect'
 import PlaceholderPage from './pages/PlaceholderPage'
+import OwnerOffers from './pages/owner/OwnerOffers'
 import NotFoundPage from './pages/NotFoundPage'
 import OwnerLayout from './pages/owner/OwnerLayout'
 import OwnerOverview from './pages/owner/OwnerOverview'
@@ -21,8 +21,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<SiteLayout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/cafe/:slug" element={<CafePage />} />
+        <Route path="/" element={<CafePage />} />
+        <Route path="/cafe/*" element={<Navigate to="/" replace />} />
         <Route path="/card/:token" element={<CardLinkPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -40,16 +40,7 @@ export default function App() {
           <Route path="customers" element={<OwnerCustomers />} />
           <Route path="stamps" element={<StampDesk />} />
           <Route path="profile" element={<OwnerProfile />} />
-          <Route
-            path="offers"
-            element={
-              <PlaceholderPage
-                title="Offers and promotions"
-                phase="Phase 5"
-                description="Create, edit and publish offers for your café here."
-              />
-            }
-          />
+          <Route path="offers" element={<OwnerOffers />} />
           <Route
             path="qr"
             element={

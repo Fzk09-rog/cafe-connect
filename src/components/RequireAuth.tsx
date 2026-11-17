@@ -14,7 +14,7 @@ export function NoAccess() {
       <h1 className="text-3xl font-bold">No access to this area</h1>
       <p className="mt-3 text-charcoal/75">
         This account is not set up for this page. If you think it should be, please contact the
-        CafeConnect administrator.
+        website administrator.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         {ownerCafes.length > 0 && (

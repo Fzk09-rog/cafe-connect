@@ -23,7 +23,7 @@ const links = [
 ]
 
 export default function OwnerLayout() {
-  const { ownerCafes, isSuperAdmin, signOut } = useAuth()
+  const { ownerCafes, signOut } = useAuth()
   const [selectedId, setSelectedId] = useState<string>(ownerCafes[0]?.id ?? '')
   const cafe = ownerCafes.find((c) => c.id === selectedId) ?? ownerCafes[0]
   if (!cafe) return null
@@ -53,18 +53,13 @@ export default function OwnerLayout() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href={`/cafe/${cafe.slug}`}
+            href="/"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary !px-4 !py-2"
           >
             <ExternalLink size={15} /> Public page
           </a>
-          {isSuperAdmin && (
-            <NavLink to="/admin" className="btn-secondary !px-4 !py-2">
-              Platform admin
-            </NavLink>
-          )}
           <button type="button" className="btn-secondary !px-4 !py-2" onClick={() => signOut()}>
             <LogOut size={15} /> Sign out
           </button>

@@ -131,9 +131,8 @@ export default function OwnerProfile() {
       <div>
         <h2 className="text-xl font-semibold">Café profile</h2>
         <p className="mt-1 text-sm text-charcoal/70">
-          Café name: <strong>{full.name}</strong> · Web address: <strong>/cafe/{full.slug}</strong> ·
-          Stamps for a reward: <strong>{full.stamps_required}</strong>. To change these three, ask
-          the CafeConnect administrator.
+          Café name: <strong>{full.name}</strong> · Stamps for a reward:{' '}
+          <strong>{full.stamps_required}</strong>. To change these, ask the website administrator.
         </p>
       </div>
 

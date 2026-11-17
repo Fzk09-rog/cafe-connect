@@ -20,6 +20,7 @@ export interface CafeOffer {
   id: string
   title: string
   description: string | null
+  image_url: string | null
   ends_at: string | null
 }
 
@@ -75,21 +76,11 @@ export async function fetchCafe(slug: string): Promise<Cafe | null> {
 export async function fetchOffers(cafeId: string): Promise<CafeOffer[]> {
   const { data, error } = await supabase
     .from('offers')
-    .select('id,title,description,ends_at')
+    .select('id,title,description,image_url,ends_at')
     .eq('cafe_id', cafeId)
     .order('created_at', { ascending: false })
   if (error) throw error
   return (data as unknown as CafeOffer[] | null) ?? []
-}
-
-export async function listDemoCafes(): Promise<{ slug: string; name: string }[]> {
-  const { data, error } = await supabase
-    .from('cafes')
-    .select('slug,name')
-    .eq('is_demo', true)
-    .order('name')
-  if (error) throw error
-  return (data as unknown as { slug: string; name: string }[] | null) ?? []
 }
 
 export async function registerMember(params: RegisterParams): Promise<RegisterResult> {

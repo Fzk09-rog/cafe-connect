@@ -38,9 +38,9 @@ export default function LoginPage() {
         <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-beige text-coffee-600">
           <Lock size={22} />
         </span>
-        <h1 className="text-2xl font-bold">Owner and admin login</h1>
+        <h1 className="text-2xl font-bold">Staff login</h1>
         <p className="mb-6 mt-1 text-sm text-charcoal/70">
-          For café owners and the CafeConnect team. Customers don't need to log in.
+          For the NOVA team. Customers don't need to log in.
         </p>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -90,7 +90,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-5 text-xs text-charcoal/55">
-          Forgot your password? Ask the CafeConnect administrator to reset it for you.
+          Forgot your password? Ask the website administrator to reset it for you.
         </p>
       </div>
     </div>

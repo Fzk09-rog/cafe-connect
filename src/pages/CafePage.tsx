@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
 import { MapPin, Phone, Clock, Gift, Sparkles, Share2, Loader2, ShieldCheck } from 'lucide-react'
 import {
   fetchCafe,
@@ -13,6 +12,8 @@ import {
 } from '../lib/api'
 import type { Cafe, CafeOffer, MemberCard } from '../lib/api'
 import { isSupabaseConfigured } from '../lib/supabase'
+import { SINGLE_CAFE_SLUG } from '../lib/config'
+import { formatDate } from '../lib/format'
 import MembershipCard from '../components/MembershipCard'
 import RegistrationForm from '../components/RegistrationForm'
 import type { RegistrationInput } from '../components/RegistrationForm'
@@ -24,7 +25,7 @@ import NotFoundPage from './NotFoundPage'
 type LoadState = 'loading' | 'ready' | 'notfound' | 'error'
 
 export default function CafePage() {
-  const { slug } = useParams()
+  const slug = SINGLE_CAFE_SLUG
   const [state, setState] = useState<LoadState>('loading')
   const [cafe, setCafe] = useState<Cafe | null>(null)
   const [offers, setOffers] = useState<CafeOffer[]>([])
@@ -46,7 +47,7 @@ export default function CafePage() {
     setNotice(null)
 
     async function load() {
-      if (!slug || !isSupabaseConfigured) {
+      if (!isSupabaseConfigured) {
         if (!cancelled) setState('error')
         return
       }
@@ -160,7 +161,7 @@ export default function CafePage() {
   }
 
   const shareCafe = async () => {
-    const url = `${window.location.origin}/cafe/${currentCafe.slug}`
+    const url = `${window.location.origin}/`
     setShareMessage(null)
     try {
       if (typeof navigator.share === 'function') {
@@ -308,11 +309,24 @@ export default function CafePage() {
           ) : (
             <ul className="mt-3 space-y-3">
               {offers.map((offer) => (
-                <li key={offer.id} className="rounded-2xl border border-sand/70 p-4">
-                  <p className="font-medium text-coffee-900">{offer.title}</p>
-                  {offer.description && (
-                    <p className="mt-1 text-sm text-charcoal/70">{offer.description}</p>
+                <li key={offer.id} className="overflow-hidden rounded-2xl border border-sand/70">
+                  {offer.image_url && (
+                    <img
+                      src={offer.image_url}
+                      alt={offer.title}
+                      loading="lazy"
+                      className="h-44 w-full object-cover"
+                    />
                   )}
+                  <div className="p-4">
+                    <p className="font-medium text-coffee-900">{offer.title}</p>
+                    {offer.description && (
+                      <p className="mt-1 text-sm text-charcoal/70">{offer.description}</p>
+                    )}
+                    {offer.ends_at && (
+                      <p className="mt-2 text-xs text-coffee-600">Valid until {formatDate(offer.ends_at)}</p>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -350,9 +364,6 @@ export default function CafePage() {
             </button>
             {shareMessage && <p className="mt-2 break-all text-xs">{shareMessage}</p>}
           </div>
-          <Link to="/" className="text-coffee-600 underline">
-            Powered by CafeConnect
-          </Link>
         </div>
       </div>
     </div>
