@@ -57,7 +57,7 @@ export default function HomePage() {
           <Link to="/cafe/dailybrew" className="btn-primary">
             See a sample café <ArrowRight size={16} />
           </Link>
-          <Link to="/owner" className="btn-secondary">
+          <Link to="/login" className="btn-secondary">
             Owner login
           </Link>
         </div>

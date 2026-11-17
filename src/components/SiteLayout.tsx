@@ -1,7 +1,9 @@
 import { Link, Outlet } from 'react-router-dom'
 import Logo from './Logo'
+import { useAuth } from '../lib/auth'
 
 export default function SiteLayout() {
+  const { session } = useAuth()
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b border-sand/60 bg-cream/90 backdrop-blur">
@@ -9,8 +11,8 @@ export default function SiteLayout() {
           <Link to="/" aria-label="CafeConnect home">
             <Logo />
           </Link>
-          <Link to="/owner" className="btn-secondary !px-4 !py-2">
-            Owner login
+          <Link to={session ? '/dashboard' : '/login'} className="btn-secondary !px-4 !py-2">
+            {session ? 'Dashboard' : 'Owner login'}
           </Link>
         </div>
       </header>
