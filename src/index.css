@@ -36,3 +36,30 @@
     @apply mb-1.5 block text-sm font-medium text-coffee-900;
   }
 }
+
+/* Printing: only the print-area is shown (QR signs). */
+.print-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    display: block;
+  }
+  .print-area,
+  .print-area * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

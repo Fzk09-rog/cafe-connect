@@ -31,7 +31,7 @@ export default function OwnerLayout() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-widest text-coffee-500">Café dashboard</p>
           {ownerCafes.length > 1 ? (
@@ -66,7 +66,7 @@ export default function OwnerLayout() {
         </div>
       </div>
 
-      <nav aria-label="Dashboard" className="-mx-4 mb-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <nav aria-label="Dashboard" className="no-print -mx-4 mb-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <ul className="flex gap-2 whitespace-nowrap">
           {links.map((link) => (
             <li key={link.to}>

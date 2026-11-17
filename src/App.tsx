@@ -1,24 +1,27 @@
+import { Suspense, lazy } from 'react'
 import { Navigate, Routes, Route } from 'react-router-dom'
 import SiteLayout from './components/SiteLayout'
 import RequireAuth from './components/RequireAuth'
+import Spinner from './components/Spinner'
 import CafePage from './pages/CafePage'
 import CardLinkPage from './pages/CardLinkPage'
 import PrivacyPage from './pages/PrivacyPage'
 import LoginPage from './pages/LoginPage'
 import DashboardRedirect from './pages/DashboardRedirect'
-import PlaceholderPage from './pages/PlaceholderPage'
-import OwnerOffers from './pages/owner/OwnerOffers'
 import NotFoundPage from './pages/NotFoundPage'
-import OwnerLayout from './pages/owner/OwnerLayout'
-import OwnerOverview from './pages/owner/OwnerOverview'
-import OwnerCustomers from './pages/owner/OwnerCustomers'
-import StampDesk from './pages/owner/StampDesk'
-import OwnerProfile from './pages/owner/OwnerProfile'
-import OwnerSettings from './pages/owner/OwnerSettings'
-import AdminPage from './pages/admin/AdminPage'
+const OwnerOffers = lazy(() => import('./pages/owner/OwnerOffers'))
+const OwnerQr = lazy(() => import('./pages/owner/OwnerQr'))
+const OwnerLayout = lazy(() => import('./pages/owner/OwnerLayout'))
+const OwnerOverview = lazy(() => import('./pages/owner/OwnerOverview'))
+const OwnerCustomers = lazy(() => import('./pages/owner/OwnerCustomers'))
+const StampDesk = lazy(() => import('./pages/owner/StampDesk'))
+const OwnerProfile = lazy(() => import('./pages/owner/OwnerProfile'))
+const OwnerSettings = lazy(() => import('./pages/owner/OwnerSettings'))
+const AdminPage = lazy(() => import('./pages/admin/AdminPage'))
 
 export default function App() {
   return (
+    <Suspense fallback={<Spinner />}>
     <Routes>
       <Route element={<SiteLayout />}>
         <Route path="/" element={<CafePage />} />
@@ -41,16 +44,7 @@ export default function App() {
           <Route path="stamps" element={<StampDesk />} />
           <Route path="profile" element={<OwnerProfile />} />
           <Route path="offers" element={<OwnerOffers />} />
-          <Route
-            path="qr"
-            element={
-              <PlaceholderPage
-                title="QR code"
-                phase="Phase 6"
-                description="Download a print-ready QR code for your counter here."
-              />
-            }
-          />
+          <Route path="qr" element={<OwnerQr />} />
           <Route path="settings" element={<OwnerSettings />} />
         </Route>
 
@@ -66,5 +60,6 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </Suspense>
   )
 }

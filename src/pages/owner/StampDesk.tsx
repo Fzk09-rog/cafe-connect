@@ -1,15 +1,19 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Coffee, Gift, Loader2 } from 'lucide-react'
+import { Camera, Coffee, Gift, Loader2 } from 'lucide-react'
 import { addStamp, lookupMember, redeemReward, stampErrorMessage } from '../../lib/dashboardApi'
 import type { MemberStatus, StampResult } from '../../lib/dashboardApi'
+import QrScanner from '../../components/QrScanner'
 import { useOwner } from './OwnerLayout'
+
+const CODE_PATTERN = /^CC-[A-Z0-9]{8}$/
 
 export default function StampDesk() {
   const { cafe } = useOwner()
   const [code, setCode] = useState('')
   const [member, setMember] = useState<MemberStatus | null>(null)
   const [busy, setBusy] = useState(false)
+  const [scanning, setScanning] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
 
@@ -35,13 +39,30 @@ export default function StampDesk() {
     }
   }
 
-  function handleFind(e: FormEvent) {
-    e.preventDefault()
+  function lookup(value: string) {
     setMember(null)
     run(
-      () => lookupMember(cafe.id, code.trim()),
+      () => lookupMember(cafe.id, value.trim()),
       () => '',
     )
+  }
+
+  function handleFind(e: FormEvent) {
+    e.preventDefault()
+    lookup(code)
+  }
+
+  function handleScan(text: string) {
+    setScanning(false)
+    const scanned = text.trim().toUpperCase()
+    if (!CODE_PATTERN.test(scanned)) {
+      setMember(null)
+      setMessage(null)
+      setProblem("That QR code isn't a NOVA membership card.")
+      return
+    }
+    setCode(scanned)
+    lookup(scanned)
   }
 
   function stamp(count: number) {
@@ -73,8 +94,29 @@ export default function StampDesk() {
       <section className="surface">
         <h2 className="text-xl font-semibold">Stamp desk</h2>
         <p className="mb-4 mt-1 text-sm text-charcoal/70">
-          Ask the customer for the membership ID on their card, then add stamps after they pay.
+          Scan the QR code on the customer's card, or type their membership ID, then add stamps after
+          they pay.
         </p>
+
+        <div className="mb-4">
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => {
+              setProblem(null)
+              setScanning((value) => !value)
+            }}
+          >
+            <Camera size={16} /> {scanning ? 'Hide camera' : 'Scan card QR'}
+          </button>
+        </div>
+
+        {scanning && (
+          <div className="mb-4">
+            <QrScanner onResult={handleScan} onClose={() => setScanning(false)} />
+          </div>
+        )}
+
         <form onSubmit={handleFind} className="flex flex-wrap gap-3">
           <label htmlFor="stamp-code" className="sr-only">
             Membership ID
@@ -88,7 +130,7 @@ export default function StampDesk() {
             value={code}
             onChange={(e) => setCode(e.target.value)}
           />
-          <button type="submit" className="btn-primary" disabled={busy || code.trim() === ''}>
+          <button type="submit" className="btn-secondary" disabled={busy || code.trim() === ''}>
             {busy && !member ? <Loader2 size={16} className="animate-spin" /> : null}
             Find card
           </button>
