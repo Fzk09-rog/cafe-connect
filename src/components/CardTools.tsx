@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link2, Trash2, BellRing, Loader2 } from 'lucide-react'
 import { deleteMyMembership, forgetToken, setMarketingConsent } from '../lib/api'
 import type { MemberCard } from '../lib/api'
+import PushControl from './PushControl'
 
 interface CardToolsProps {
   card: MemberCard
@@ -88,6 +89,8 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
         </label>
         {consentError && <p className="mt-2 text-sm text-red-700">{consentError}</p>}
       </div>
+
+      <PushControl token={token} marketingConsent={card.marketing_consent} onConsentChanged={onConsentChanged} />
 
       <div>
         <button type="button" className="btn-secondary" onClick={copyPrivateLink} disabled={!token}>

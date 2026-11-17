@@ -1,3 +1,4 @@
+import { FunctionsHttpError } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 
 // ---------- Owner: customers ----------
@@ -364,5 +365,78 @@ export async function removeOfferImage(url: string | null): Promise<void> {
     await supabase.storage.from(OFFER_BUCKET).remove([decodeURIComponent(url.slice(index + marker.length))])
   } catch {
     // Nothing to do.
+  }
+}
+
+// ---------- Owner: push notifications ----------
+export interface CampaignRow {
+  id: string
+  title: string
+  body: string
+  recipients: number
+  delivered: number
+  failed: number
+  created_at: string
+}
+
+export async function fetchPushSubscriberCount(cafeId: string): Promise<number> {
+  const { data, error } = await supabase.rpc('owner_push_stats', { p_cafe_id: cafeId })
+  if (error) throw error
+  return Number(data ?? 0)
+}
+
+export async function fetchCampaigns(cafeId: string): Promise<CampaignRow[]> {
+  const { data, error } = await supabase
+    .from('push_campaigns')
+    .select('id,title,body,recipients,delivered,failed,created_at')
+    .eq('cafe_id', cafeId)
+    .order('created_at', { ascending: false })
+    .limit(10)
+  if (error) throw error
+  return (data as unknown as CampaignRow[] | null) ?? []
+}
+
+export function pushErrorMessage(code: string): string {
+  switch (code) {
+    case 'daily_limit':
+      return 'You have reached the limit of 3 messages in 24 hours. Please try again tomorrow.'
+    case 'invalid_input':
+      return 'Please check the title (up to 60 characters) and the message (up to 180 characters).'
+    case 'forbidden':
+    case 'unauthorized':
+      return 'You are not allowed to send messages for this café. Please sign in again.'
+    case 'not_configured':
+      return 'Sending is not set up yet. The website administrator needs to finish the Firebase setup.'
+    default:
+      return 'The message could not be sent. Please try again in a moment.'
+  }
+}
+
+export type SendResult =
+  | { ok: true; total: number; delivered: number; failed: number }
+  | { ok: false; message: string }
+
+export async function sendCampaign(cafeId: string, title: string, body: string): Promise<SendResult> {
+  const { data, error } = await supabase.functions.invoke('send-push', {
+    body: { cafe_id: cafeId, title, body },
+  })
+  if (error) {
+    let code = ''
+    if (error instanceof FunctionsHttpError) {
+      try {
+        const details = (await error.context.json()) as { error?: string }
+        code = details.error ?? ''
+      } catch {
+        code = ''
+      }
+    }
+    return { ok: false, message: pushErrorMessage(code) }
+  }
+  const result = data as { total?: number; delivered?: number; failed?: number } | null
+  return {
+    ok: true,
+    total: result?.total ?? 0,
+    delivered: result?.delivered ?? 0,
+    failed: result?.failed ?? 0,
   }
 }

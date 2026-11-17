@@ -18,6 +18,7 @@ const links = [
   { to: '/owner/stamps', label: 'Stamp desk', end: false },
   { to: '/owner/profile', label: 'Café profile', end: false },
   { to: '/owner/offers', label: 'Offers', end: false },
+  { to: '/owner/notifications', label: 'Notifications', end: false },
   { to: '/owner/qr', label: 'QR code', end: false },
   { to: '/owner/settings', label: 'Settings', end: false },
 ]

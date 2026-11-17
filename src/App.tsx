@@ -11,6 +11,7 @@ import DashboardRedirect from './pages/DashboardRedirect'
 import NotFoundPage from './pages/NotFoundPage'
 const OwnerOffers = lazy(() => import('./pages/owner/OwnerOffers'))
 const OwnerQr = lazy(() => import('./pages/owner/OwnerQr'))
+const OwnerNotifications = lazy(() => import('./pages/owner/OwnerNotifications'))
 const OwnerLayout = lazy(() => import('./pages/owner/OwnerLayout'))
 const OwnerOverview = lazy(() => import('./pages/owner/OwnerOverview'))
 const OwnerCustomers = lazy(() => import('./pages/owner/OwnerCustomers'))
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="stamps" element={<StampDesk />} />
           <Route path="profile" element={<OwnerProfile />} />
           <Route path="offers" element={<OwnerOffers />} />
+          <Route path="notifications" element={<OwnerNotifications />} />
           <Route path="qr" element={<OwnerQr />} />
           <Route path="settings" element={<OwnerSettings />} />
         </Route>

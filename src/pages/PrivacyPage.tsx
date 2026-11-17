@@ -34,6 +34,10 @@ export default function PrivacyPage() {
               A secret key stored in your browser so your card opens on your phone. We store only
               a scrambled version of it.
             </li>
+            <li>
+              If you turn on notifications: a notification address for your phone (a long code
+              made by your browser) so we can send you messages.
+            </li>
           </ul>
           <p className="mt-2 text-sm leading-relaxed">
             We do not track your location, and we do not ask for your password because there is
@@ -76,7 +80,8 @@ export default function PrivacyPage() {
               membership and data". It is removed straight away.
             </li>
             <li>
-              <strong>Stop offers:</strong> untick the offers box under "Manage my card".
+              <strong>Stop offers:</strong> untick the offers box under "Manage my card". To stop
+              notifications on a phone, press "Turn off notifications on this phone" there.
             </li>
             <li>
               <strong>Other requests</strong> (to see, correct or delete your data if you cannot
