@@ -1,4 +1,4 @@
-import { FunctionsHttpError } from '@supabase/supabase-js'
+import { FunctionsFetchError, FunctionsHttpError, FunctionsRelayError } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 
 // ---------- Owner: customers ----------
@@ -406,7 +406,15 @@ export function pushErrorMessage(code: string): string {
     case 'unauthorized':
       return 'You are not allowed to send messages for this café. Please sign in again.'
     case 'not_configured':
-      return 'Sending is not set up yet. The website administrator needs to finish the Firebase setup.'
+      return 'Sending is not set up yet. In Supabase, the secrets FIREBASE_SERVICE_ACCOUNT and SITE_URL must both be saved.'
+    case 'bad_service_account':
+      return 'The FIREBASE_SERVICE_ACCOUNT secret in Supabase could not be read. Save it again using the whole contents of the .json file, from the first { to the last }.'
+    case 'google_auth_failed':
+      return 'Google did not accept the service account. Make sure the .json file came from the nova-loyalty project, and that the Firebase Cloud Messaging API (V1) is enabled.'
+    case 'database_error':
+      return 'The sending service could not read the database. Open the send-push logs in Supabase to see which step failed.'
+    case 'send_failed':
+      return 'The sending service hit an unexpected problem. Open the send-push logs in Supabase for details.'
     default:
       return 'The message could not be sent. Please try again in a moment.'
   }
@@ -421,16 +429,36 @@ export async function sendCampaign(cafeId: string, title: string, body: string):
     body: { cafe_id: cafeId, title, body },
   })
   if (error) {
-    let code = ''
     if (error instanceof FunctionsHttpError) {
+      let code = ''
       try {
-        const details = (await error.context.json()) as { error?: string }
+        const details = (await error.context.clone().json()) as { error?: string }
         code = details.error ?? ''
       } catch {
         code = ''
       }
+      const status = error.context.status
+      if (code !== '') return { ok: false, message: pushErrorMessage(code) }
+      if (status === 401) {
+        return {
+          ok: false,
+          message:
+            'The sending service refused the login (error 401). In Supabase, open Edge Functions, then send-push, then its settings, and turn off "Verify JWT".',
+        }
+      }
+      return { ok: false, message: `The sending service returned an error (code ${status}). Please check its logs in Supabase.` }
     }
-    return { ok: false, message: pushErrorMessage(code) }
+    if (error instanceof FunctionsFetchError) {
+      return {
+        ok: false,
+        message:
+          'The website could not reach the sending service. In Supabase, check the SITE_URL secret is exactly your website address (https://, no slash at the end), then try again.',
+      }
+    }
+    if (error instanceof FunctionsRelayError) {
+      return { ok: false, message: 'The sending service is not responding. Please try again in a minute.' }
+    }
+    return { ok: false, message: pushErrorMessage('') }
   }
   const result = data as { total?: number; delivered?: number; failed?: number } | null
   return {

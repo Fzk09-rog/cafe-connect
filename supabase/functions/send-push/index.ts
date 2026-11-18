@@ -42,6 +42,31 @@ interface ServiceAccount {
   project_id: string
 }
 
+// Reads the service-account secret. It also copes with the common case where
+// pasting turned the "\n" markers inside the private key into real line breaks.
+function parseServiceAccount(raw: string): ServiceAccount | null {
+  const text = raw.trim()
+  try {
+    const parsed = JSON.parse(text)
+    if (parsed && parsed.client_email && parsed.private_key && parsed.project_id) {
+      return parsed as ServiceAccount
+    }
+  } catch {
+    // fall through to the forgiving reader below
+  }
+  const pick = (name: string): string | null => {
+    const match = text.match(new RegExp(`"${name}"\\s*:\\s*"([^"]*)"`))
+    return match ? match[1] : null
+  }
+  const client_email = pick('client_email')
+  const private_key = pick('private_key')
+  const project_id = pick('project_id')
+  if (client_email && private_key && project_id) {
+    return { client_email, private_key, project_id }
+  }
+  return null
+}
+
 async function getAccessToken(account: ServiceAccount): Promise<string> {
   const now = Math.floor(Date.now() / 1000)
   const header = base64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
@@ -55,6 +80,7 @@ async function getAccessToken(account: ServiceAccount): Promise<string> {
     }),
   )
   const pem = account.private_key
+    .replace(/\\n/g, '')
     .replace(/-----BEGIN PRIVATE KEY-----/, '')
     .replace(/-----END PRIVATE KEY-----/, '')
     .replace(/\s+/g, '')
@@ -81,9 +107,18 @@ async function getAccessToken(account: ServiceAccount): Promise<string> {
       assertion,
     }),
   })
-  if (!response.ok) throw new Error('oauth_failed')
+  if (!response.ok) {
+    let reason = ''
+    try {
+      const failure = await response.json()
+      reason = `${failure.error ?? ''} ${failure.error_description ?? ''}`.trim()
+    } catch {
+      reason = ''
+    }
+    throw new Error(`google_rejected: ${reason}`)
+  }
   const json = await response.json()
-  if (!json.access_token) throw new Error('oauth_failed')
+  if (!json.access_token) throw new Error('google_rejected: no access token')
   return json.access_token as string
 }
 
@@ -134,7 +169,7 @@ async function sendOne(
   }
 }
 
-Deno.serve(async (req: Request): Promise<Response> => {
+async function handle(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders() })
   if (req.method !== 'POST') return reply({ error: 'method_not_allowed' }, 405)
   if (!SUPABASE_URL || !SERVICE_KEY || !SITE_URL || !SERVICE_ACCOUNT_JSON) {
@@ -175,7 +210,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
     .from('cafe_admins')
     .select('role,cafe_id')
     .eq('user_id', userId)
-  if (rolesError) return reply({ error: 'send_failed' }, 500)
+  if (rolesError) {
+    console.error('database_error: roles query:', rolesError.message)
+    return reply({ error: 'database_error' }, 500)
+  }
   const allowed = (roles ?? []).some(
     (r: { role: string; cafe_id: string | null }) =>
       r.role === 'super_admin' || (r.role === 'cafe_owner' && r.cafe_id === cafeId),
@@ -189,7 +227,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
     .select('id', { count: 'exact', head: true })
     .eq('cafe_id', cafeId)
     .gte('created_at', since)
-  if (countError) return reply({ error: 'send_failed' }, 500)
+  if (countError) {
+    console.error('database_error: campaigns query:', countError.message)
+    return reply({ error: 'database_error' }, 500)
+  }
   if ((count ?? 0) >= MAX_CAMPAIGNS_PER_DAY) return reply({ error: 'daily_limit' }, 429)
 
   // 5. Who has opted in? (notifications ON and still accepting offers)
@@ -201,18 +242,25 @@ Deno.serve(async (req: Request): Promise<Response> => {
     .eq('memberships.marketing_consent', true)
     .eq('memberships.status', 'active')
     .limit(MAX_RECIPIENTS)
-  if (subsError) return reply({ error: 'send_failed' }, 500)
+  if (subsError) {
+    console.error('database_error: subscribers query:', subsError.message)
+    return reply({ error: 'database_error' }, 500)
+  }
   const recipients = (subs ?? []) as { id: string; fcm_token: string }[]
   if (recipients.length === 0) return reply({ total: 0, delivered: 0, failed: 0 }, 200)
 
   // 6. Send through Firebase
-  let account: ServiceAccount
+  const account = parseServiceAccount(SERVICE_ACCOUNT_JSON)
+  if (!account) {
+    console.error('bad_service_account: could not find client_email, private_key and project_id in the secret')
+    return reply({ error: 'bad_service_account' }, 500)
+  }
   let accessToken: string
   try {
-    account = JSON.parse(SERVICE_ACCOUNT_JSON) as ServiceAccount
     accessToken = await getAccessToken(account)
-  } catch {
-    return reply({ error: 'send_failed' }, 500)
+  } catch (error) {
+    console.error('google_auth_failed:', error instanceof Error ? error.message : 'unknown')
+    return reply({ error: 'google_auth_failed' }, 500)
   }
 
   let delivered = 0
@@ -247,4 +295,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
   })
 
   return reply({ total: recipients.length, delivered, failed }, 200)
+}
+
+Deno.serve(async (req: Request): Promise<Response> => {
+  try {
+    return await handle(req)
+  } catch (error) {
+    console.error('unexpected_error:', error instanceof Error ? error.message : 'unknown')
+    return reply({ error: 'send_failed' }, 500)
+  }
 })
