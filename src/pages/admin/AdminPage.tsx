@@ -88,12 +88,12 @@ function OwnersPanel({ cafe, onChanged }: { cafe: AdminCafe; onChanged: () => vo
   }
 
   return (
-    <div className="mt-4 rounded-2xl bg-beige/50 p-4">
-      <p className="text-sm font-medium text-coffee-900">Owners of {cafe.name}</p>
+    <div className="mt-4 rounded-2xl bg-mist/50 p-4">
+      <p className="text-sm font-medium text-navy-900">Owners of {cafe.name}</p>
       {owners === null ? (
         <p className="mt-2 text-sm">Loading…</p>
       ) : owners.length === 0 ? (
-        <p className="mt-2 text-sm text-charcoal/65">No owners yet.</p>
+        <p className="mt-2 text-sm text-ink/65">No owners yet.</p>
       ) : (
         <ul className="mt-2 space-y-1">
           {owners.map((o) => (
@@ -126,7 +126,7 @@ function OwnersPanel({ cafe, onChanged }: { cafe: AdminCafe; onChanged: () => vo
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />} Add owner
         </button>
       </form>
-      {message && <p role="status" className="mt-2 text-sm text-coffee-700">{message}</p>}
+      {message && <p role="status" className="mt-2 text-sm text-navy-700">{message}</p>}
       {problem && <p role="alert" className="mt-2 text-sm text-red-800">{problem}</p>}
     </div>
   )
@@ -241,9 +241,9 @@ export default function AdminPage() {
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-widest text-coffee-500">Platform administration</p>
+          <p className="text-xs uppercase tracking-widest text-navy-500">Platform administration</p>
           <h1 className="text-2xl font-bold sm:text-3xl">All cafés</h1>
-          <p className="text-sm text-charcoal/60">Signed in as {session?.user.email}</p>
+          <p className="text-sm text-ink/60">Signed in as {session?.user.email}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {ownerCafes.length > 0 && (
@@ -258,7 +258,7 @@ export default function AdminPage() {
       </div>
 
       {notice && (
-        <p role="status" className="mb-4 rounded-2xl bg-beige px-4 py-3 text-sm text-coffee-700">
+        <p role="status" className="mb-4 rounded-2xl bg-mist px-4 py-3 text-sm text-navy-700">
           {notice}
         </p>
       )}
@@ -275,8 +275,8 @@ export default function AdminPage() {
               ['New in 30 days', totals.new30],
             ].map(([label, value]) => (
               <div key={String(label)} className="surface !p-4">
-                <p className="font-display text-3xl font-bold text-coffee-900">{value}</p>
-                <p className="mt-0.5 text-sm text-charcoal/65">{label}</p>
+                <p className="font-display text-3xl font-bold text-navy-900">{value}</p>
+                <p className="mt-0.5 text-sm text-ink/65">{label}</p>
               </div>
             ))}
           </div>
@@ -286,10 +286,10 @@ export default function AdminPage() {
               <li key={cafe.cafe_id} className="surface">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-display text-xl font-semibold text-coffee-900">
+                    <p className="font-display text-xl font-semibold text-navy-900">
                       {cafe.name}{' '}
                       {cafe.is_demo && (
-                        <span className="ml-1 rounded-full bg-sand/70 px-2 py-0.5 align-middle font-sans text-xs font-medium text-coffee-700">
+                        <span className="ml-1 rounded-full bg-frost/70 px-2 py-0.5 align-middle font-sans text-xs font-medium text-navy-700">
                           Demo
                         </span>
                       )}
@@ -303,12 +303,12 @@ export default function AdminPage() {
                       href={`/cafe/${cafe.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-coffee-600 underline"
+                      className="inline-flex items-center gap-1 text-sm text-navy-600 underline"
                     >
                       /cafe/{cafe.slug} <ExternalLink size={13} />
                     </a>
                   </div>
-                  <p className="text-sm text-charcoal/70">
+                  <p className="text-sm text-ink/70">
                     {cafe.members} members · {cafe.new_30d} new (30 days) · {cafe.owners} owner
                     {Number(cafe.owners) === 1 ? '' : 's'}
                   </p>
@@ -402,9 +402,9 @@ export default function AdminPage() {
         </form>
       </section>
 
-      <section className="surface mt-6 bg-beige/50">
+      <section className="surface mt-6 bg-mist/50">
         <h2 className="text-lg font-semibold">How to give a café owner a login</h2>
-        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-charcoal/80">
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-ink/80">
           <li>
             In Supabase, open <strong>Authentication → Users → Add user → Create new user</strong>.
           </li>
@@ -417,7 +417,7 @@ export default function AdminPage() {
           </li>
           <li>Give the owner their email and password. They can change the password in Settings.</li>
         </ol>
-        <p className="mt-2 text-xs text-charcoal/55">
+        <p className="mt-2 text-xs text-ink/55">
           Creating the login itself must happen in Supabase, because it needs a secret key that must
           never be placed in the website.
         </p>

@@ -99,9 +99,9 @@ export default function QrScanner({ onResult, onClose }: QrScannerProps) {
   }, [])
 
   return (
-    <div className="space-y-3 rounded-2xl bg-beige/60 p-4">
+    <div className="space-y-3 rounded-2xl bg-mist/60 p-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-medium text-coffee-900">Point the camera at the card's QR code</p>
+        <p className="text-sm font-medium text-navy-900">Point the camera at the card's QR code</p>
         <button type="button" className="btn-secondary !px-3 !py-1.5" onClick={onClose}>
           <X size={14} /> Close
         </button>
@@ -112,14 +112,14 @@ export default function QrScanner({ onResult, onClose }: QrScannerProps) {
           {problem}
         </p>
       ) : (
-        <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-charcoal">
+        <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-ink">
           <video ref={videoRef} className="h-full w-full object-cover" playsInline muted />
           {starting && (
-            <div className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-cream">
+            <div className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-paper">
               <Loader2 size={18} className="animate-spin" /> Starting camera…
             </div>
           )}
-          <div className="pointer-events-none absolute inset-8 rounded-2xl border-2 border-cream/70" />
+          <div className="pointer-events-none absolute inset-8 rounded-2xl border-2 border-paper/70" />
         </div>
       )}
       <canvas ref={canvasRef} className="hidden" />

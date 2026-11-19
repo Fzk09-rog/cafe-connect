@@ -57,8 +57,8 @@ export default function PushControl({ token, marketingConsent, onConsentChanged 
 
   if (support === 'ios-install') {
     return (
-      <div className="rounded-2xl bg-beige/60 p-4 text-sm text-charcoal/80">
-        <p className="flex items-center gap-2 font-medium text-coffee-900">
+      <div className="rounded-2xl bg-mist/60 p-4 text-sm text-ink/80">
+        <p className="flex items-center gap-2 font-medium text-navy-900">
           <Bell size={16} /> Notifications on iPhone
         </p>
         <p className="mt-1">
@@ -72,7 +72,7 @@ export default function PushControl({ token, marketingConsent, onConsentChanged 
 
   if (support === 'unsupported') {
     return (
-      <p className="rounded-2xl bg-beige/60 p-4 text-sm text-charcoal/75">
+      <p className="rounded-2xl bg-mist/60 p-4 text-sm text-ink/75">
         This browser can't receive {SITE_NAME} notifications. They work in Chrome on Android, and on
         iPhones once {SITE_NAME} is added to the Home Screen.
       </p>
@@ -129,10 +129,10 @@ export default function PushControl({ token, marketingConsent, onConsentChanged 
   return (
     <div className="space-y-3">
       {incoming && (
-        <div role="status" className="flex items-start justify-between gap-3 rounded-2xl bg-coffee-600 p-4 text-cream">
+        <div role="status" className="flex items-start justify-between gap-3 rounded-2xl bg-navy-600 p-4 text-paper">
           <div>
             <p className="font-medium">{incoming.title}</p>
-            <p className="mt-0.5 text-sm text-cream/85">{incoming.body}</p>
+            <p className="mt-0.5 text-sm text-paper/85">{incoming.body}</p>
           </div>
           <button type="button" aria-label="Dismiss message" onClick={() => setIncoming(null)}>
             <X size={16} />
@@ -155,7 +155,7 @@ export default function PushControl({ token, marketingConsent, onConsentChanged 
       </div>
 
       {!enabled && !blocked && (
-        <p className="text-xs text-charcoal/55">
+        <p className="text-xs text-ink/55">
           Turning notifications on also turns on offers from {SITE_NAME}. You can switch both off any time.
         </p>
       )}
@@ -164,7 +164,7 @@ export default function PushControl({ token, marketingConsent, onConsentChanged 
           Notifications are blocked for this site. Allow them in your browser settings to turn them on.
         </p>
       )}
-      {message && <p role="status" className="text-sm text-coffee-700">{message}</p>}
+      {message && <p role="status" className="text-sm text-navy-700">{message}</p>}
       {problem && <p role="alert" className="text-sm text-red-800">{problem}</p>}
     </div>
   )

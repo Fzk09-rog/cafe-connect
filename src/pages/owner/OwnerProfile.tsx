@@ -130,7 +130,7 @@ export default function OwnerProfile() {
     <form onSubmit={handleSubmit} className="surface space-y-5">
       <div>
         <h2 className="text-xl font-semibold">Café profile</h2>
-        <p className="mt-1 text-sm text-charcoal/70">
+        <p className="mt-1 text-sm text-ink/70">
           Café name: <strong>{full.name}</strong> · Stamps for a reward:{' '}
           <strong>{full.stamps_required}</strong>. To change these, ask the website administrator.
         </p>
@@ -169,12 +169,12 @@ export default function OwnerProfile() {
           <label htmlFor="p-lng" className="label">Longitude (optional)</label>
           <input id="p-lng" className="field" inputMode="decimal" placeholder="77.594600" value={form.longitude} onChange={(e) => set('longitude')(e.target.value)} />
         </div>
-        <p className="text-xs text-charcoal/55 sm:col-span-2">
+        <p className="text-xs text-ink/55 sm:col-span-2">
           To find these, open Google Maps, right-click your café and click the two numbers shown.
         </p>
       </div>
 
-      <div className="grid gap-4 border-t border-sand/70 pt-5 sm:grid-cols-2">
+      <div className="grid gap-4 border-t border-frost/70 pt-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <h3 className="text-lg font-semibold">Loyalty programme</h3>
         </div>
@@ -192,7 +192,7 @@ export default function OwnerProfile() {
         </div>
       </div>
 
-      {message && <p role="status" className="rounded-xl bg-beige px-4 py-3 text-sm text-coffee-700">{message}</p>}
+      {message && <p role="status" className="rounded-xl bg-mist px-4 py-3 text-sm text-navy-700">{message}</p>}
       {problem && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{problem}</p>}
 
       <button type="submit" className="btn-primary" disabled={busy}>

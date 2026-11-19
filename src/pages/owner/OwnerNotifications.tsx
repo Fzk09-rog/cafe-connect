@@ -107,14 +107,14 @@ export default function OwnerNotifications() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-semibold">Send a notification</h2>
-            <p className="mt-1 max-w-xl text-sm text-charcoal/70">
+            <p className="mt-1 max-w-xl text-sm text-ink/70">
               Messages go only to customers who turned notifications on and still accept offers. They
               appear on the customer's phone even when the website is closed.
             </p>
           </div>
-          <div className="rounded-2xl bg-beige px-4 py-3 text-center">
-            <p className="font-display text-3xl font-bold text-coffee-900">{subscribers}</p>
-            <p className="text-xs text-charcoal/65">can receive messages</p>
+          <div className="rounded-2xl bg-mist px-4 py-3 text-center">
+            <p className="font-display text-3xl font-bold text-navy-900">{subscribers}</p>
+            <p className="text-xs text-ink/65">can receive messages</p>
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export default function OwnerNotifications() {
         <form onSubmit={handleSend} noValidate className="mt-5 space-y-4">
           <div>
             <label htmlFor="n-title" className="label">
-              Title <span className="font-normal text-charcoal/50">({title.length}/{TITLE_MAX})</span>
+              Title <span className="font-normal text-ink/50">({title.length}/{TITLE_MAX})</span>
             </label>
             <input
               id="n-title"
@@ -141,7 +141,7 @@ export default function OwnerNotifications() {
           </div>
           <div>
             <label htmlFor="n-body" className="label">
-              Message <span className="font-normal text-charcoal/50">({body.length}/{BODY_MAX})</span>
+              Message <span className="font-normal text-ink/50">({body.length}/{BODY_MAX})</span>
             </label>
             <textarea
               id="n-body"
@@ -154,43 +154,43 @@ export default function OwnerNotifications() {
           </div>
 
           {(title.trim() !== '' || body.trim() !== '') && (
-            <div className="flex items-start gap-3 rounded-2xl border border-sand bg-white p-4 shadow-soft">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-coffee-600 text-cream">
+            <div className="flex items-start gap-3 rounded-2xl border border-frost bg-white p-4 shadow-soft">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-600 text-paper">
                 <BellRing size={18} />
               </span>
               <div className="min-w-0">
-                <p className="text-xs text-charcoal/50">{SITE_NAME} · now</p>
-                <p className="break-words text-sm font-semibold text-coffee-900">{title.trim() || 'Title'}</p>
-                <p className="break-words text-sm text-charcoal/75">{body.trim() || 'Message'}</p>
+                <p className="text-xs text-ink/50">{SITE_NAME} · now</p>
+                <p className="break-words text-sm font-semibold text-navy-900">{title.trim() || 'Title'}</p>
+                <p className="break-words text-sm text-ink/75">{body.trim() || 'Message'}</p>
               </div>
             </div>
           )}
 
-          {message && <p role="status" className="rounded-xl bg-beige px-4 py-3 text-sm text-coffee-700">{message}</p>}
+          {message && <p role="status" className="rounded-xl bg-mist px-4 py-3 text-sm text-navy-700">{message}</p>}
           {problem && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{problem}</p>}
 
           <button type="submit" className="btn-primary" disabled={busy || subscribers === 0}>
             {busy ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
             Send to {subscribers} customer{subscribers === 1 ? '' : 's'}
           </button>
-          <p className="text-xs text-charcoal/55">You can send up to 3 messages in any 24 hours.</p>
+          <p className="text-xs text-ink/55">You can send up to 3 messages in any 24 hours.</p>
         </form>
       </section>
 
       <section className="surface">
         <h2 className="text-lg font-semibold">Recent messages</h2>
         {campaigns.length === 0 ? (
-          <p className="mt-3 text-sm text-charcoal/65">You haven't sent any messages yet.</p>
+          <p className="mt-3 text-sm text-ink/65">You haven't sent any messages yet.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-sand/60">
+          <ul className="mt-3 divide-y divide-frost/60">
             {campaigns.map((c) => (
               <li key={c.id} className="py-3 text-sm">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-medium text-coffee-900">{c.title}</p>
-                  <p className="text-xs text-charcoal/55">{formatDateTime(c.created_at)}</p>
+                  <p className="font-medium text-navy-900">{c.title}</p>
+                  <p className="text-xs text-ink/55">{formatDateTime(c.created_at)}</p>
                 </div>
-                <p className="mt-0.5 text-charcoal/70">{c.body}</p>
-                <p className="mt-1 text-xs text-charcoal/55">
+                <p className="mt-0.5 text-ink/70">{c.body}</p>
+                <p className="mt-1 text-xs text-ink/55">
                   {c.delivered} of {c.recipients} delivered
                 </p>
               </li>

@@ -46,7 +46,7 @@ export default function RecoverForm({ cafeName, cafeSlug, onRecovered, onCancel 
   return (
     <section className="surface">
       <h2 className="text-2xl font-semibold">Recover your {cafeName} card</h2>
-      <p className="mb-5 mt-1 text-sm text-charcoal/70">
+      <p className="mb-5 mt-1 text-sm text-ink/70">
         Enter your membership ID and the mobile number or email you joined with. Using this
         replaces the card on any other phone, which is useful if you lost one.
       </p>
@@ -68,7 +68,7 @@ export default function RecoverForm({ cafeName, cafeSlug, onRecovered, onCancel 
         </div>
         <div>
           <label htmlFor="rc-phone" className="label">
-            Mobile number <span className="font-normal text-charcoal/50">(or email below)</span>
+            Mobile number <span className="font-normal text-ink/50">(or email below)</span>
           </label>
           <input
             id="rc-phone"
@@ -83,7 +83,7 @@ export default function RecoverForm({ cafeName, cafeSlug, onRecovered, onCancel 
         </div>
         <div>
           <label htmlFor="rc-email" className="label">
-            Email <span className="font-normal text-charcoal/50">(or phone above)</span>
+            Email <span className="font-normal text-ink/50">(or phone above)</span>
           </label>
           <input
             id="rc-email"

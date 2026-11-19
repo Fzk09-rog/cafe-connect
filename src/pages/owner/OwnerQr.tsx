@@ -104,17 +104,17 @@ export default function OwnerQr() {
       <div className="no-print space-y-5">
         <section className="surface">
           <h2 className="text-xl font-semibold">Your QR code</h2>
-          <p className="mt-1 text-sm text-charcoal/70">
+          <p className="mt-1 text-sm text-ink/70">
             Customers scan this with their phone camera. It opens your join page, with no app to
             install.
           </p>
 
           <div className="mt-5 grid gap-6 sm:grid-cols-[auto,1fr]">
-            <div className="mx-auto w-full max-w-[16rem] rounded-3xl border border-sand/70 bg-white p-3 shadow-soft sm:mx-0">
+            <div className="mx-auto w-full max-w-[16rem] rounded-3xl border border-frost/70 bg-white p-3 shadow-soft sm:mx-0">
               {valid ? (
                 <QrImage text={url} alt={`QR code that opens ${url}`} className="aspect-square w-full" margin={2} />
               ) : (
-                <div className="flex aspect-square w-full items-center justify-center p-4 text-center text-sm text-charcoal/60">
+                <div className="flex aspect-square w-full items-center justify-center p-4 text-center text-sm text-ink/60">
                   Enter a valid https:// address to see the QR code.
                 </div>
               )}
@@ -135,7 +135,7 @@ export default function OwnerQr() {
                 {!valid && (
                   <p className="mt-1 text-sm text-red-700">Use an address starting with https://</p>
                 )}
-                <p className="mt-2 text-xs text-charcoal/55">
+                <p className="mt-2 text-xs text-ink/55">
                   This is your website address. If you later move to your own domain, type the new
                   address here and print again. Codes you already printed keep opening the old
                   address.
@@ -154,7 +154,7 @@ export default function OwnerQr() {
                 </button>
               </div>
 
-              {message && <p role="status" className="rounded-xl bg-beige px-4 py-3 text-sm text-coffee-700">{message}</p>}
+              {message && <p role="status" className="rounded-xl bg-mist px-4 py-3 text-sm text-navy-700">{message}</p>}
               {problem && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{problem}</p>}
             </div>
           </div>
@@ -162,7 +162,7 @@ export default function OwnerQr() {
 
         <section className="surface">
           <h2 className="text-xl font-semibold">Print for your café</h2>
-          <p className="mt-1 text-sm text-charcoal/70">
+          <p className="mt-1 text-sm text-ink/70">
             Choose a layout and click Print. In the print window you can also choose "Save as PDF".
             Use A4 paper and set "Scale" to 100%.
           </p>
@@ -170,11 +170,11 @@ export default function OwnerQr() {
           <fieldset className="mt-4 space-y-2">
             <legend className="sr-only">Print layout</legend>
             <label className="flex items-start gap-3 text-sm">
-              <input type="radio" name="layout" className="mt-0.5 accent-coffee-600" checked={layout === 'poster'} onChange={() => setLayout('poster')} />
+              <input type="radio" name="layout" className="mt-0.5 accent-navy-600" checked={layout === 'poster'} onChange={() => setLayout('poster')} />
               <span><strong>Counter sign:</strong> one large QR code on a single A4 page.</span>
             </label>
             <label className="flex items-start gap-3 text-sm">
-              <input type="radio" name="layout" className="mt-0.5 accent-coffee-600" checked={layout === 'cards'} onChange={() => setLayout('cards')} />
+              <input type="radio" name="layout" className="mt-0.5 accent-navy-600" checked={layout === 'cards'} onChange={() => setLayout('cards')} />
               <span><strong>Table cards:</strong> four smaller cards on one A4 page, to cut out.</span>
             </label>
           </fieldset>
@@ -188,13 +188,13 @@ export default function OwnerQr() {
       {valid && layout === 'poster' && (
         <div className="print-area">
           <div className="mx-auto flex h-[270mm] w-[190mm] flex-col items-center justify-center text-center">
-            <p className="font-display text-[54pt] font-bold leading-none text-coffee-900">{SITE_NAME}</p>
-            <p className="mt-4 font-display text-[26pt] text-coffee-700">Join our loyalty card</p>
+            <p className="font-display text-[54pt] font-bold leading-none text-navy-900">{SITE_NAME}</p>
+            <p className="mt-4 font-display text-[26pt] text-navy-700">Join our loyalty card</p>
             <QrImage text={url} alt="" className="my-[10mm] h-[120mm] w-[120mm]" margin={2} />
-            <p className="text-[20pt] font-medium text-charcoal">Scan with your phone camera</p>
-            <p className="mt-1 text-[14pt] text-charcoal/70">No app to download</p>
-            <p className="mt-[8mm] text-[18pt] font-semibold text-coffee-700">{rewardLine(full)}</p>
-            <p className="mt-[8mm] break-all font-mono text-[11pt] text-charcoal/60">{url}</p>
+            <p className="text-[20pt] font-medium text-ink">Scan with your phone camera</p>
+            <p className="mt-1 text-[14pt] text-ink/70">No app to download</p>
+            <p className="mt-[8mm] text-[18pt] font-semibold text-navy-700">{rewardLine(full)}</p>
+            <p className="mt-[8mm] break-all font-mono text-[11pt] text-ink/60">{url}</p>
           </div>
         </div>
       )}
@@ -205,13 +205,13 @@ export default function OwnerQr() {
             {[0, 1, 2, 3].map((index) => (
               <div
                 key={index}
-                className="flex h-[135mm] w-[95mm] flex-col items-center justify-center border border-dashed border-charcoal/40 p-[6mm] text-center"
+                className="flex h-[135mm] w-[95mm] flex-col items-center justify-center border border-dashed border-ink/40 p-[6mm] text-center"
               >
-                <p className="font-display text-[26pt] font-bold leading-none text-coffee-900">{SITE_NAME}</p>
-                <p className="mt-2 font-display text-[14pt] text-coffee-700">Join our loyalty card</p>
+                <p className="font-display text-[26pt] font-bold leading-none text-navy-900">{SITE_NAME}</p>
+                <p className="mt-2 font-display text-[14pt] text-navy-700">Join our loyalty card</p>
                 <QrImage text={url} alt="" className="my-[5mm] h-[58mm] w-[58mm]" margin={2} />
-                <p className="text-[12pt] font-medium text-charcoal">Scan with your phone camera</p>
-                <p className="mt-[3mm] text-[10pt] font-semibold text-coffee-700">{rewardLine(full)}</p>
+                <p className="text-[12pt] font-medium text-ink">Scan with your phone camera</p>
+                <p className="mt-[3mm] text-[10pt] font-semibold text-navy-700">{rewardLine(full)}</p>
               </div>
             ))}
           </div>

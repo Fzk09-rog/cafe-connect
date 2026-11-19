@@ -35,11 +35,11 @@ export default function LoginPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
       <div className="surface">
-        <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-beige text-coffee-600">
+        <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-mist text-navy-600">
           <Lock size={22} />
         </span>
         <h1 className="text-2xl font-bold">Staff login</h1>
-        <p className="mb-6 mt-1 text-sm text-charcoal/70">
+        <p className="mb-6 mt-1 text-sm text-ink/70">
           For the NOVA team. Customers don't need to log in.
         </p>
 
@@ -89,7 +89,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="mt-5 text-xs text-charcoal/55">
+        <p className="mt-5 text-xs text-ink/55">
           Forgot your password? Ask the website administrator to reset it for you.
         </p>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Users, UserPlus, BellRing, Gift } from 'lucide-react'
+import { BarChart3, BellRing, Gift, History, UserPlus, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { fetchOwnerCustomers, fetchPublishedOfferCount } from '../../lib/dashboardApi'
 import type { OwnerCustomer } from '../../lib/dashboardApi'
@@ -9,12 +9,12 @@ import { useOwner } from './OwnerLayout'
 
 function StatCard({ icon, label, value }: { icon: ReactNode; label: string; value: number }) {
   return (
-    <div className="surface !p-4 sm:!p-5">
-      <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-beige text-coffee-600">
+    <div className="surface border-r-[3px] !border-r-gold !p-4 sm:!p-5">
+      <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-blush text-navy-700">
         {icon}
       </span>
-      <p className="font-display text-3xl font-bold text-coffee-900">{value}</p>
-      <p className="mt-0.5 text-sm text-charcoal/65">{label}</p>
+      <p className="font-display text-3xl font-bold text-navy-900">{value}</p>
+      <p className="mt-0.5 text-sm text-ink/65">{label}</p>
     </div>
   )
 }
@@ -92,36 +92,40 @@ export default function OwnerOverview() {
       </div>
 
       <section className="surface">
-        <h2 className="text-lg font-semibold">New members, last 14 days</h2>
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          <BarChart3 size={20} className="text-navy-700" aria-hidden="true" /> New members, last 14 days
+        </h2>
         <div className="mt-4 flex h-36 items-end gap-1.5" role="img" aria-label="Bar chart of new members per day">
           {summary.days.map((day, index) => (
             <div key={index} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-              <span className="text-[10px] text-charcoal/50">{day.count > 0 ? day.count : ''}</span>
+              <span className="text-[10px] text-ink/50">{day.count > 0 ? day.count : ''}</span>
               <div
-                className="w-full rounded-t-md bg-coffee-500/80"
-                style={{ height: `${Math.max(4, (day.count / summary.maxDay) * 100)}%`, opacity: day.count === 0 ? 0.25 : 1 }}
+                className={`w-full rounded-t-md ${day.count === 0 ? "bg-navy-100" : "bg-navy-700"}`}
+                style={{ height: `${Math.max(4, (day.count / summary.maxDay) * 100)}%` }}
               />
             </div>
           ))}
         </div>
-        <div className="mt-2 flex justify-between text-[11px] text-charcoal/50">
+        <div className="mt-2 flex justify-between text-[11px] text-ink/50">
           <span>{summary.days[0].label}</span>
           <span>{summary.days[summary.days.length - 1].label}</span>
         </div>
       </section>
 
       <section className="surface">
-        <h2 className="text-lg font-semibold">Recent registrations</h2>
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          <History size={20} className="text-navy-700" aria-hidden="true" /> Recent registrations
+        </h2>
         {summary.recent.length === 0 ? (
-          <p className="mt-3 text-sm text-charcoal/65">
+          <p className="mt-3 text-sm text-ink/65">
             No members yet. Share your café page or QR code to get your first one.
           </p>
         ) : (
-          <ul className="mt-3 divide-y divide-sand/60">
+          <ul className="mt-3 divide-y divide-frost/60">
             {summary.recent.map((row) => (
               <li key={row.membership_id} className="flex items-center justify-between gap-3 py-3 text-sm">
-                <span className="font-medium text-coffee-900">{row.customer_name}</span>
-                <span className="text-charcoal/60">
+                <span className="font-medium text-navy-900">{row.customer_name}</span>
+                <span className="text-ink/60">
                   <span className="font-mono">{row.membership_code}</span> · {formatDate(row.joined_at)}
                 </span>
               </li>

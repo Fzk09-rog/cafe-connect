@@ -75,13 +75,13 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
         <label className="flex items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 accent-coffee-600"
+            className="mt-0.5 h-4 w-4 accent-navy-600"
             checked={card.marketing_consent}
             disabled={consentBusy || !token}
             onChange={(e) => changeConsent(e.target.checked)}
           />
           <span className="flex items-start gap-2">
-            <BellRing size={16} className="mt-0.5 shrink-0 text-coffee-500" />
+            <BellRing size={16} className="mt-0.5 shrink-0 text-navy-500" />
             <span>
               Send me offers and updates from {card.cafe_name}. You can switch this off any time.
             </span>
@@ -96,7 +96,7 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
         <button type="button" className="btn-secondary" onClick={copyPrivateLink} disabled={!token}>
           <Link2 size={16} /> Copy my private card link
         </button>
-        {linkMessage && <p className="mt-2 text-sm text-charcoal/70">{linkMessage}</p>}
+        {linkMessage && <p className="mt-2 text-sm text-ink/70">{linkMessage}</p>}
         {shownLink && (
           <input
             readOnly
@@ -105,12 +105,12 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
             onFocus={(e) => e.currentTarget.select()}
           />
         )}
-        <p className="mt-2 text-xs text-charcoal/55">
+        <p className="mt-2 text-xs text-ink/55">
           Anyone with this link can open your card, so don't post it publicly.
         </p>
       </div>
 
-      <div className="border-t border-sand/70 pt-4">
+      <div className="border-t border-frost/70 pt-4">
         {!confirming ? (
           <button
             type="button"

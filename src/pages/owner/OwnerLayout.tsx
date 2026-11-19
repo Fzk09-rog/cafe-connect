@@ -34,7 +34,9 @@ export default function OwnerLayout() {
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-widest text-coffee-500">Café dashboard</p>
+          <p className="flex items-center gap-3 text-xs uppercase tracking-widest text-navy-500">
+            Café dashboard <span className="h-px w-14 bg-gold" aria-hidden="true" />
+          </p>
           {ownerCafes.length > 1 ? (
             <select
               aria-label="Choose café"
@@ -77,8 +79,8 @@ export default function OwnerLayout() {
                 className={({ isActive }) =>
                   `inline-block rounded-full px-4 py-2 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-coffee-600 text-cream shadow-soft'
-                      : 'bg-white text-coffee-700 hover:bg-beige'
+                      ? 'bg-navy-700 text-white shadow-soft'
+                      : 'border border-frost bg-white text-navy-700 hover:bg-mist'
                   }`
                 }
               >

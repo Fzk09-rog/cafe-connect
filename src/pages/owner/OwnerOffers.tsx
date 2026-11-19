@@ -31,7 +31,7 @@ function offerStatus(offer: OwnerOffer): Status {
 }
 
 const badgeStyle: Record<Status, string> = {
-  Draft: 'bg-sand/70 text-coffee-700',
+  Draft: 'bg-frost/70 text-navy-700',
   Scheduled: 'bg-amber-100 text-amber-900',
   Live: 'bg-green-100 text-green-900',
   Expired: 'bg-red-100 text-red-800',
@@ -147,23 +147,23 @@ function OfferForm({ cafeId, initial, onSaved, onCancel }: OfferFormProps) {
         <input id="o-title" className="field" maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} />
       </div>
       <div>
-        <label htmlFor="o-desc" className="label">Description <span className="font-normal text-charcoal/50">(optional)</span></label>
+        <label htmlFor="o-desc" className="label">Description <span className="font-normal text-ink/50">(optional)</span></label>
         <textarea id="o-desc" className="field min-h-[88px]" maxLength={400} value={description} onChange={(e) => setDescription(e.target.value)} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="o-start" className="label">Starts on <span className="font-normal text-charcoal/50">(optional)</span></label>
+          <label htmlFor="o-start" className="label">Starts on <span className="font-normal text-ink/50">(optional)</span></label>
           <input id="o-start" type="date" className="field" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} />
         </div>
         <div>
-          <label htmlFor="o-end" className="label">Ends on <span className="font-normal text-charcoal/50">(optional)</span></label>
+          <label htmlFor="o-end" className="label">Ends on <span className="font-normal text-ink/50">(optional)</span></label>
           <input id="o-end" type="date" className="field" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} />
         </div>
       </div>
 
       <div>
-        <span className="label">Picture <span className="font-normal text-charcoal/50">(optional, JPG, PNG or WebP, up to 2 MB)</span></span>
+        <span className="label">Picture <span className="font-normal text-ink/50">(optional, JPG, PNG or WebP, up to 2 MB)</span></span>
         {shownImage && (
           <img src={shownImage} alt="Offer preview" className="mb-3 h-40 w-full rounded-2xl object-cover sm:w-72" />
         )}
@@ -188,7 +188,7 @@ function OfferForm({ cafeId, initial, onSaved, onCancel }: OfferFormProps) {
       </div>
 
       <label className="flex items-start gap-3 text-sm">
-        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-coffee-600" checked={published} onChange={(e) => setPublished(e.target.checked)} />
+        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-navy-600" checked={published} onChange={(e) => setPublished(e.target.checked)} />
         <span>Publish this offer so customers can see it (within its dates).</span>
       </label>
 
@@ -290,17 +290,17 @@ export default function OwnerOffers() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold">Offers and promotions</h2>
-          <p className="text-sm text-charcoal/65">Customers see an offer only while it is published and inside its dates.</p>
+          <p className="text-sm text-ink/65">Customers see an offer only while it is published and inside its dates.</p>
         </div>
         <button type="button" className="btn-primary" onClick={() => { setNotice(null); setEditing('new') }}>
           <Plus size={16} /> New offer
         </button>
       </div>
 
-      {notice && <p role="status" className="rounded-2xl bg-beige px-4 py-3 text-sm text-coffee-700">{notice}</p>}
+      {notice && <p role="status" className="rounded-2xl bg-mist px-4 py-3 text-sm text-navy-700">{notice}</p>}
 
       {offers.length === 0 ? (
-        <p className="surface text-sm text-charcoal/65">No offers yet. Create your first one with "New offer".</p>
+        <p className="surface text-sm text-ink/65">No offers yet. Create your first one with "New offer".</p>
       ) : (
         <ul className="space-y-4">
           {offers.map((offer) => {
@@ -312,12 +312,12 @@ export default function OwnerOffers() {
                 )}
                 <div className="p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <p className="font-display text-lg font-semibold text-coffee-900">{offer.title}</p>
+                    <p className="font-display text-lg font-semibold text-navy-900">{offer.title}</p>
                     <span className={`rounded-full px-3 py-1 text-xs font-medium ${badgeStyle[status]}`}>{status}</span>
                   </div>
-                  {offer.description && <p className="mt-1 text-sm text-charcoal/70">{offer.description}</p>}
+                  {offer.description && <p className="mt-1 text-sm text-ink/70">{offer.description}</p>}
                   {(offer.starts_at || offer.ends_at) && (
-                    <p className="mt-2 text-xs text-charcoal/55">
+                    <p className="mt-2 text-xs text-ink/55">
                       {offer.starts_at ? `From ${formatDate(offer.starts_at)}` : 'Starts immediately'}
                       {offer.ends_at ? ` · until ${formatDate(offer.ends_at)}` : ' · no end date'}
                     </p>

@@ -8,11 +8,11 @@ export function NoAccess() {
   const { isSuperAdmin, ownerCafes, signOut } = useAuth()
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
-      <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-beige text-coffee-600">
+      <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-mist text-navy-600">
         <ShieldAlert size={26} />
       </span>
       <h1 className="text-3xl font-bold">No access to this area</h1>
-      <p className="mt-3 text-charcoal/75">
+      <p className="mt-3 text-ink/75">
         This account is not set up for this page. If you think it should be, please contact the
         website administrator.
       </p>

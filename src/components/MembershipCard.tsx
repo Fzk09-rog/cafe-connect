@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Coffee, X } from 'lucide-react'
+import { Coffee, Crown, X } from 'lucide-react'
 import QrImage from './QrImage'
 
 interface MembershipCardProps {
@@ -33,69 +33,83 @@ export default function MembershipCard({
 
   return (
     <>
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-coffee-700 to-coffee-900 p-6 text-cream shadow-card">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-coffee-500/30" />
-        <div className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-coffee-300/10" />
+      <div className="relative overflow-hidden rounded-3xl border-2 border-gold bg-gradient-to-br from-navy-700 via-[#0F2263] to-navy-900 p-6 text-paper shadow-card">
+        {/* soft light and gold curves */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 300 220"
+          className="pointer-events-none absolute -right-6 -top-6 h-56 w-72"
+        >
+          <path d="M300 0 V150 C 250 130 205 70 175 0 Z" fill="#1B2F7E" fillOpacity="0.55" />
+          <path d="M300 30 C 230 50 190 120 110 175" fill="none" stroke="#E3A92B" strokeOpacity="0.45" strokeWidth="1.5" />
+          <path d="M300 55 C 235 70 205 130 150 190" fill="none" stroke="#E3A92B" strokeOpacity="0.25" strokeWidth="1.2" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 300 120"
+          className="pointer-events-none absolute -bottom-6 -left-6 h-28 w-72"
+        >
+          <path d="M0 120 V40 C 60 60 120 100 190 120 Z" fill="#1B2F7E" fillOpacity="0.5" />
+          <path d="M0 55 C 70 75 130 105 200 120" fill="none" stroke="#E3A92B" strokeOpacity="0.35" strokeWidth="1.2" />
+        </svg>
 
-        <div className="relative flex items-start justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream/15">
-              <Coffee size={22} />
+        <div className="relative flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-gold text-gold">
+              <Crown size={22} />
             </span>
             <div>
-              <p className="text-xs uppercase tracking-widest text-cream/60">Member card</p>
-              <p className="font-display text-lg font-semibold text-cream">{cafeName}</p>
+              <p className="text-xs font-medium uppercase tracking-widest text-gold">Member card</p>
+              <p className="font-display text-2xl font-semibold leading-tight text-white">{cafeName}</p>
             </div>
           </div>
           {isPreview && (
-            <span className="rounded-full bg-cream/15 px-3 py-1 text-xs font-medium text-cream">
+            <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">
               Preview
             </span>
           )}
         </div>
 
-        <div className="relative mt-8 flex items-end justify-between gap-4">
+        <div className="relative mt-7 flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs uppercase tracking-widest text-cream/60">Member</p>
-            <p className="truncate font-display text-2xl font-semibold text-cream">
-              {customerName}
-            </p>
-            <p className="mt-3 text-xs uppercase tracking-widest text-cream/60">Membership ID</p>
-            <p className="font-mono text-sm tracking-wider text-cream">{membershipId}</p>
+            <p className="text-xs font-medium uppercase tracking-widest text-gold">Member</p>
+            <p className="truncate font-display text-3xl font-bold text-white">{customerName}</p>
+            <p className="mt-3 text-xs font-medium uppercase tracking-widest text-gold">Membership ID</p>
+            <p className="font-mono text-sm tracking-wider text-white">{membershipId}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setEnlarged(true)}
-            aria-label="Show a larger QR code"
-            className="shrink-0 rounded-2xl bg-white p-1 shadow-soft"
-          >
-            <QrImage
-              text={membershipId}
-              alt={`QR code for membership ${membershipId}`}
-              className="h-24 w-24"
-              margin={2}
-            />
-          </button>
+          <div className="shrink-0 text-center">
+            <button
+              type="button"
+              onClick={() => setEnlarged(true)}
+              aria-label="Show a larger QR code"
+              className="rounded-2xl border-2 border-gold bg-white p-1 shadow-soft"
+            >
+              <QrImage
+                text={membershipId}
+                alt={`QR code for membership ${membershipId}`}
+                className="h-24 w-24"
+                margin={2}
+              />
+            </button>
+            <p className="mt-2 text-lg font-semibold text-white">
+              {stamps} <span className="text-gold">/</span> {stampsRequired}
+            </p>
+          </div>
         </div>
 
-        <div className="relative mt-6">
-          <div className="mb-2 flex items-center justify-between text-xs text-cream/70">
-            <span>Stamps</span>
-            <span>
-              {stamps} / {stampsRequired}
-            </span>
-          </div>
+        <div className="relative mt-4">
+          <p className="mb-2 text-xs font-medium uppercase tracking-widest text-gold">Stamps</p>
           <div className="flex flex-wrap gap-2">
             {slots.map((i) => (
               <span
                 key={i}
-                className={`flex h-7 w-7 items-center justify-center rounded-full border ${
+                className={`flex h-8 w-8 items-center justify-center rounded-full border-2 ${
                   i < stamps
-                    ? 'border-cream bg-cream text-coffee-700'
-                    : 'border-cream/30 text-cream/30'
+                    ? 'border-gold bg-gold text-navy-900'
+                    : 'border-paper/40 text-paper/50'
                 }`}
               >
-                <Coffee size={14} />
+                <Coffee size={15} />
               </span>
             ))}
           </div>
@@ -107,30 +121,30 @@ export default function MembershipCard({
           role="dialog"
           aria-modal="true"
           aria-label="Membership QR code"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-900/80 p-4"
           onClick={() => setEnlarged(false)}
         >
           <div
-            className="relative w-full max-w-sm rounded-3xl bg-white p-6 text-center"
+            className="relative w-full max-w-sm rounded-3xl border-2 border-gold bg-white p-6 text-center"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
               aria-label="Close"
-              className="absolute right-3 top-3 rounded-full p-2 text-charcoal hover:bg-beige"
+              className="absolute right-3 top-3 rounded-full p-2 text-ink hover:bg-mist"
               onClick={() => setEnlarged(false)}
             >
               <X size={18} />
             </button>
-            <p className="font-display text-xl font-semibold text-coffee-900">{customerName}</p>
+            <p className="font-display text-xl font-semibold text-navy-900">{customerName}</p>
             <QrImage
               text={membershipId}
               alt={`Large QR code for membership ${membershipId}`}
               className="mx-auto my-4 aspect-square w-full max-w-[18rem]"
               margin={2}
             />
-            <p className="font-mono text-sm tracking-wider text-charcoal">{membershipId}</p>
-            <p className="mt-2 text-xs text-charcoal/60">Show this to the team to collect stamps.</p>
+            <p className="font-mono text-sm tracking-wider text-ink">{membershipId}</p>
+            <p className="mt-2 text-xs text-ink/60">Show this to the team to collect stamps.</p>
           </div>
         </div>
       )}

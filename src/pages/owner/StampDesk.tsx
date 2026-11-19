@@ -93,7 +93,7 @@ export default function StampDesk() {
     <div className="space-y-5">
       <section className="surface">
         <h2 className="text-xl font-semibold">Stamp desk</h2>
-        <p className="mb-4 mt-1 text-sm text-charcoal/70">
+        <p className="mb-4 mt-1 text-sm text-ink/70">
           Scan the QR code on the customer's card, or type their membership ID, then add stamps after
           they pay.
         </p>
@@ -147,10 +147,10 @@ export default function StampDesk() {
         <section className="surface space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="font-display text-2xl font-semibold text-coffee-900">{member.customer_name}</p>
-              <p className="font-mono text-xs text-charcoal/60">{member.membership_code}</p>
+              <p className="font-display text-2xl font-semibold text-navy-900">{member.customer_name}</p>
+              <p className="font-mono text-xs text-ink/60">{member.membership_code}</p>
             </div>
-            <p className="text-sm font-medium text-coffee-700">
+            <p className="text-sm font-medium text-navy-700">
               {member.stamps} / {member.stamps_required} stamps
             </p>
           </div>
@@ -161,8 +161,8 @@ export default function StampDesk() {
                 key={i}
                 className={`flex h-8 w-8 items-center justify-center rounded-full border ${
                   i < member.stamps
-                    ? 'border-coffee-600 bg-coffee-600 text-cream'
-                    : 'border-sand text-sand'
+                    ? 'border-gold bg-gold text-navy-900'
+                    : 'border-frost text-frost'
                 }`}
               >
                 <Coffee size={15} />
@@ -171,7 +171,7 @@ export default function StampDesk() {
           </div>
 
           {message && (
-            <p role="status" className="rounded-xl bg-beige px-4 py-3 text-sm text-coffee-700">
+            <p role="status" className="rounded-xl bg-mist px-4 py-3 text-sm text-navy-700">
               {message}
             </p>
           )}

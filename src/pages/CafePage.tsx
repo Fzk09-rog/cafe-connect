@@ -20,6 +20,7 @@ import type { RegistrationInput } from '../components/RegistrationForm'
 import RecoverForm from '../components/RecoverForm'
 import CardTools from '../components/CardTools'
 import ComingSoon from '../components/ComingSoon'
+import SectionTitle from '../components/SectionTitle'
 import NotFoundPage from './NotFoundPage'
 
 type LoadState = 'loading' | 'ready' | 'notfound' | 'error'
@@ -84,7 +85,7 @@ export default function CafePage() {
 
   if (state === 'loading') {
     return (
-      <div className="flex items-center justify-center gap-3 px-4 py-24 text-coffee-700">
+      <div className="flex items-center justify-center gap-3 px-4 py-24 text-navy-700">
         <Loader2 className="animate-spin" size={22} /> Loading café…
       </div>
     )
@@ -96,7 +97,7 @@ export default function CafePage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
         <h1 className="text-3xl font-bold">We couldn't load this café</h1>
-        <p className="mt-3 text-charcoal/75">
+        <p className="mt-3 text-ink/75">
           {isSupabaseConfigured
             ? 'Please check your internet connection and try again.'
             : 'The website is not connected to its database yet.'}
@@ -182,22 +183,22 @@ export default function CafePage() {
 
   return (
     <div>
-      <section className="border-b border-sand/60 bg-gradient-to-b from-beige/70 to-cream">
+      <section className="border-b border-frost/60">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-          <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-coffee-600 font-display text-2xl font-bold text-cream shadow-soft">
+          <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-navy-700 font-display text-3xl font-bold text-white shadow-soft ring-1 ring-gold/70">
             {currentCafe.name.charAt(0)}
           </div>
           <h1 className="text-3xl font-bold sm:text-5xl">{currentCafe.name}</h1>
-          {currentCafe.tagline && <p className="mt-2 text-coffee-700">{currentCafe.tagline}</p>}
+          {currentCafe.tagline && <p className="mt-2 text-navy-700">{currentCafe.tagline}</p>}
           {currentCafe.welcome_message && (
-            <p className="mt-5 max-w-xl text-charcoal/80">{currentCafe.welcome_message}</p>
+            <p className="mt-5 max-w-xl text-ink/80">{currentCafe.welcome_message}</p>
           )}
         </div>
       </section>
 
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
         {notice && (
-          <p role="status" className="rounded-2xl bg-beige px-4 py-3 text-sm text-coffee-700">
+          <p role="status" className="rounded-2xl bg-mist px-4 py-3 text-sm text-navy-700">
             {notice}
           </p>
         )}
@@ -205,7 +206,7 @@ export default function CafePage() {
         {card ? (
           <>
             <section className="space-y-4">
-              <h2 className="text-2xl font-semibold">Your membership card</h2>
+              <SectionTitle>Your membership card</SectionTitle>
               <MembershipCard
                 cafeName={card.cafe_name}
                 customerName={card.customer_name}
@@ -213,7 +214,7 @@ export default function CafePage() {
                 stamps={card.stamps}
                 stampsRequired={card.stamps_required}
               />
-              <p className="flex items-start gap-2 text-sm text-charcoal/65">
+              <p className="flex items-start gap-2 text-sm text-ink/65">
                 <ShieldCheck size={16} className="mt-0.5 shrink-0" />
                 Your card is saved in this browser. Show your membership ID at the counter to
                 collect stamps.
@@ -245,7 +246,7 @@ export default function CafePage() {
         ) : alreadyRegistered ? (
           <section className="surface space-y-3">
             <h2 className="text-2xl font-semibold">You're already a member</h2>
-            <p className="text-sm text-charcoal/75">
+            <p className="text-sm text-ink/75">
               Those details are already registered with {currentCafe.name}. To protect your
               privacy we don't show the card automatically. If you have your membership ID, you
               can recover your card.
@@ -273,13 +274,13 @@ export default function CafePage() {
         ) : (
           <section className="surface">
             <h2 className="text-2xl font-semibold">Join {currentCafe.name}</h2>
-            <p className="mb-5 mt-1 text-sm text-charcoal/70">
+            <p className="mb-5 mt-1 text-sm text-ink/70">
               Get your digital membership card in a few seconds.
             </p>
             <RegistrationForm cafeName={currentCafe.name} onSubmit={handleRegister} />
             <button
               type="button"
-              className="mt-5 text-sm font-medium text-coffee-600 underline"
+              className="mt-5 text-sm font-medium text-navy-600 underline"
               onClick={() => setShowRecover(true)}
             >
               Already a member on another phone? Recover your card
@@ -289,12 +290,12 @@ export default function CafePage() {
 
         <section className="surface">
           <h2 className="flex items-center gap-2 text-xl font-semibold">
-            <Sparkles size={20} className="text-coffee-500" /> {currentCafe.loyalty_title}
+            <Sparkles size={20} className="text-navy-500" /> {currentCafe.loyalty_title}
           </h2>
           {currentCafe.loyalty_description && (
-            <p className="mt-2 text-sm text-charcoal/75">{currentCafe.loyalty_description}</p>
+            <p className="mt-2 text-sm text-ink/75">{currentCafe.loyalty_description}</p>
           )}
-          <p className="mt-3 rounded-2xl bg-beige/70 px-4 py-3 text-sm font-medium text-coffee-700">
+          <p className="mt-3 rounded-2xl bg-mist/70 px-4 py-3 text-sm font-medium text-navy-700">
             Collect {currentCafe.stamps_required} stamps
             {currentCafe.loyalty_reward ? `: ${currentCafe.loyalty_reward}` : ''}
           </p>
@@ -302,14 +303,14 @@ export default function CafePage() {
 
         <section className="surface">
           <h2 className="flex items-center gap-2 text-xl font-semibold">
-            <Gift size={20} className="text-coffee-500" /> Current offers
+            <Gift size={20} className="text-navy-500" /> Current offers
           </h2>
           {offers.length === 0 ? (
-            <p className="mt-3 text-sm text-charcoal/65">No offers right now. Check back soon!</p>
+            <p className="mt-3 text-sm text-ink/65">No offers right now. Check back soon!</p>
           ) : (
             <ul className="mt-3 space-y-3">
               {offers.map((offer) => (
-                <li key={offer.id} className="overflow-hidden rounded-2xl border border-sand/70">
+                <li key={offer.id} className="overflow-hidden rounded-2xl border border-frost/70">
                   {offer.image_url && (
                     <img
                       src={offer.image_url}
@@ -319,12 +320,12 @@ export default function CafePage() {
                     />
                   )}
                   <div className="p-4">
-                    <p className="font-medium text-coffee-900">{offer.title}</p>
+                    <p className="font-medium text-navy-900">{offer.title}</p>
                     {offer.description && (
-                      <p className="mt-1 text-sm text-charcoal/70">{offer.description}</p>
+                      <p className="mt-1 text-sm text-ink/70">{offer.description}</p>
                     )}
                     {offer.ends_at && (
-                      <p className="mt-2 text-xs text-coffee-600">Valid until {formatDate(offer.ends_at)}</p>
+                      <p className="mt-2 text-xs text-navy-600">Valid until {formatDate(offer.ends_at)}</p>
                     )}
                   </div>
                 </li>
@@ -335,29 +336,29 @@ export default function CafePage() {
 
         <section className="surface">
           <h2 className="text-xl font-semibold">Visit us</h2>
-          <ul className="mt-3 space-y-3 text-sm text-charcoal/80">
+          <ul className="mt-3 space-y-3 text-sm text-ink/80">
             {currentCafe.address && (
               <li className="flex items-start gap-3">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-coffee-500" />
+                <MapPin size={18} className="mt-0.5 shrink-0 text-navy-500" />
                 {currentCafe.address}
               </li>
             )}
             {currentCafe.phone && (
               <li className="flex items-start gap-3">
-                <Phone size={18} className="mt-0.5 shrink-0 text-coffee-500" />
+                <Phone size={18} className="mt-0.5 shrink-0 text-navy-500" />
                 {currentCafe.phone}
               </li>
             )}
             {currentCafe.opening_hours && (
               <li className="flex items-start gap-3">
-                <Clock size={18} className="mt-0.5 shrink-0 text-coffee-500" />
+                <Clock size={18} className="mt-0.5 shrink-0 text-navy-500" />
                 {currentCafe.opening_hours}
               </li>
             )}
           </ul>
         </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 text-sm text-charcoal/60">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 text-sm text-ink/60">
           <div>
             <button type="button" className="btn-secondary" onClick={shareCafe}>
               <Share2 size={16} /> Share this café

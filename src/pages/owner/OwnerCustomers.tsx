@@ -87,7 +87,7 @@ export default function OwnerCustomers() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold">Customers</h2>
-          <p className="text-sm text-charcoal/65">
+          <p className="text-sm text-ink/65">
             {filtered.length} of {rows.length} shown
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function OwnerCustomers() {
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="relative sm:col-span-1">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-charcoal/40" />
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
           <input
             className="field !pl-9"
             placeholder="Search name or ID"
@@ -120,18 +120,18 @@ export default function OwnerCustomers() {
         </select>
       </div>
 
-      <p className="text-xs text-charcoal/55">
+      <p className="text-xs text-ink/55">
         Phone and email are shown, and included in the export, only for customers who agreed to
         receive offers from your café.
       </p>
 
       {filtered.length === 0 ? (
-        <p className="py-6 text-center text-sm text-charcoal/60">No customers match.</p>
+        <p className="py-6 text-center text-sm text-ink/60">No customers match.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead>
-              <tr className="border-b border-sand text-xs uppercase tracking-wide text-charcoal/55">
+              <tr className="border-b border-frost text-xs uppercase tracking-wide text-ink/55">
                 <th className="py-2 pr-3 font-medium">Name</th>
                 <th className="py-2 pr-3 font-medium">Membership ID</th>
                 <th className="py-2 pr-3 font-medium">Stamps</th>
@@ -146,10 +146,10 @@ export default function OwnerCustomers() {
                 return (
                   <Fragment key={row.membership_id}>
                     <tr
-                      className="cursor-pointer border-b border-sand/50 hover:bg-beige/40"
+                      className="cursor-pointer border-b border-frost/50 hover:bg-mist/40"
                       onClick={() => toggleRow(row)}
                     >
-                      <td className="py-3 pr-3 font-medium text-coffee-900">
+                      <td className="py-3 pr-3 font-medium text-navy-900">
                         <button type="button" className="text-left underline-offset-2 hover:underline" aria-expanded={open}>
                           {row.customer_name}
                         </button>
@@ -160,25 +160,25 @@ export default function OwnerCustomers() {
                       <td className="py-3">{formatDate(row.joined_at)}</td>
                     </tr>
                     {open && (
-                      <tr className="border-b border-sand/50 bg-beige/40">
+                      <tr className="border-b border-frost/50 bg-mist/40">
                         <td colSpan={5} className="px-3 py-4">
                           <div className="grid gap-4 sm:grid-cols-2">
                             <div className="space-y-1 text-sm">
                               <p>
-                                <span className="text-charcoal/55">Phone: </span>
+                                <span className="text-ink/55">Phone: </span>
                                 {row.marketing_consent ? (row.phone ?? 'Not given') : 'Not shared'}
                               </p>
                               <p>
-                                <span className="text-charcoal/55">Email: </span>
+                                <span className="text-ink/55">Email: </span>
                                 {row.marketing_consent ? (row.email ?? 'Not given') : 'Not shared'}
                               </p>
                               <p>
-                                <span className="text-charcoal/55">Offers: </span>
+                                <span className="text-ink/55">Offers: </span>
                                 {row.marketing_consent ? 'Agreed to receive offers' : 'Has not agreed'}
                               </p>
                             </div>
                             <div className="text-sm">
-                              <p className="mb-1 text-charcoal/55">Recent visits</p>
+                              <p className="mb-1 text-ink/55">Recent visits</p>
                               {visitList === undefined && <p>Loading…</p>}
                               {visitList === 'error' && <p className="text-red-800">Couldn't load visits.</p>}
                               {Array.isArray(visitList) && visitList.length === 0 && <p>No visits recorded yet.</p>}

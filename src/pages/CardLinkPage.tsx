@@ -37,7 +37,7 @@ export default function CardLinkPage() {
 
   if (!failed) {
     return (
-      <div className="flex items-center justify-center gap-3 px-4 py-24 text-coffee-700">
+      <div className="flex items-center justify-center gap-3 px-4 py-24 text-navy-700">
         <Loader2 className="animate-spin" size={22} /> Opening your card…
       </div>
     )
@@ -46,7 +46,7 @@ export default function CardLinkPage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
       <h1 className="text-3xl font-bold">This card link isn't valid</h1>
-      <p className="mt-3 text-charcoal/75">
+      <p className="mt-3 text-ink/75">
         It may have been replaced when the card was recovered on another phone, or the membership
         was deleted. Open the home page and use "Recover your card".
       </p>

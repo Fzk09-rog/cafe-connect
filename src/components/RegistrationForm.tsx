@@ -94,7 +94,7 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
 
       <div>
         <label htmlFor="phone" className="label">
-          Mobile number <span className="font-normal text-charcoal/50">(optional)</span>
+          Mobile number <span className="font-normal text-ink/50">(optional)</span>
         </label>
         <input
           id="phone"
@@ -111,7 +111,7 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
 
       <div>
         <label htmlFor="email" className="label">
-          Email <span className="font-normal text-charcoal/50">(optional)</span>
+          Email <span className="font-normal text-ink/50">(optional)</span>
         </label>
         <input
           id="email"
@@ -126,11 +126,11 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
         {errors.email && <p className="mt-1 text-sm text-red-700">{errors.email}</p>}
       </div>
 
-      <div className="space-y-3 rounded-2xl bg-beige/60 p-4">
+      <div className="space-y-3 rounded-2xl bg-mist/60 p-4">
         <label className="flex items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 accent-coffee-600"
+            className="mt-0.5 h-4 w-4 accent-navy-600"
             checked={privacy}
             onChange={(e) => setPrivacy(e.target.checked)}
           />
@@ -140,7 +140,7 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
               href="/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-coffee-600 underline"
+              className="text-navy-600 underline"
             >
               privacy notice
             </a>
@@ -152,12 +152,12 @@ export default function RegistrationForm({ cafeName, onSubmit }: RegistrationFor
         <label className="flex items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 accent-coffee-600"
+            className="mt-0.5 h-4 w-4 accent-navy-600"
             checked={marketing}
             onChange={(e) => setMarketing(e.target.checked)}
           />
           <span>
-            <span className="text-charcoal/50">(Optional)</span> I would also like to receive
+            <span className="text-ink/50">(Optional)</span> I would also like to receive
             offers and updates from {cafeName}.
           </span>
         </label>

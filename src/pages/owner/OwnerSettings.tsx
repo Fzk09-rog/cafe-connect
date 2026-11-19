@@ -41,7 +41,7 @@ export default function OwnerSettings() {
     <div className="space-y-5">
       <section className="surface">
         <h2 className="text-xl font-semibold">Your account</h2>
-        <p className="mt-2 text-sm text-charcoal/75">
+        <p className="mt-2 text-sm text-ink/75">
           Signed in as <strong>{session?.user.email}</strong>
         </p>
         <button type="button" className="btn-secondary mt-4" onClick={() => signOut()}>
@@ -60,7 +60,7 @@ export default function OwnerSettings() {
             <label htmlFor="confirm-password" className="label">Repeat new password</label>
             <input id="confirm-password" type="password" autoComplete="new-password" className="field" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
           </div>
-          {message && <p role="status" className="rounded-xl bg-beige px-4 py-3 text-sm text-coffee-700">{message}</p>}
+          {message && <p role="status" className="rounded-xl bg-mist px-4 py-3 text-sm text-navy-700">{message}</p>}
           {problem && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{problem}</p>}
           <button type="submit" className="btn-primary" disabled={busy}>
             {busy ? <Loader2 size={16} className="animate-spin" /> : null}

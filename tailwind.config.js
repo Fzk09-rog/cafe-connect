@@ -4,27 +4,34 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#FAF6EF',
-        beige: '#EFE6D8',
-        sand: '#E3D5BF',
-        coffee: {
-          50: '#F7F1EA',
-          100: '#EADCCB',
-          300: '#B58B63',
-          500: '#8A5A36',
-          600: '#6F4528',
-          700: '#5A371F',
-          900: '#2E1C10',
+        paper: '#F6F8FD',
+        mist: '#E8ECF8',
+        frost: '#D9DFF1',
+        ink: '#1C2650',
+        navy: {
+          50: '#EFF2FB',
+          100: '#DCE2F5',
+          300: '#8A97CE',
+          500: '#34479C',
+          600: '#14246B',
+          700: '#0D1B55',
+          900: '#0A1440',
         },
-        charcoal: '#2B2623',
+        gold: {
+          DEFAULT: '#E3A92B',
+          soft: '#F4D58A',
+          deep: '#B8860B',
+        },
+        crimson: '#C41E3A',
+        blush: '#FBDDE0',
       },
       fontFamily: {
         display: ['Fraunces', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 8px 30px rgba(46, 28, 16, 0.08)',
-        card: '0 18px 40px rgba(46, 28, 16, 0.25)',
+        soft: '0 8px 30px rgba(13, 27, 85, 0.08)',
+        card: '0 18px 40px rgba(10, 20, 64, 0.35)',
       },
     },
   },

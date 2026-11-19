@@ -7,33 +7,33 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-cream text-charcoal font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-display text-coffee-900;
+    @apply font-display text-navy-900;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-coffee-600 px-5 py-2.5 text-sm font-medium text-cream shadow-soft transition hover:bg-coffee-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-coffee-300 focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-navy-700 px-5 py-2.5 text-sm font-medium text-white shadow-soft transition hover:bg-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-60;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-sand bg-white px-5 py-2.5 text-sm font-medium text-coffee-700 transition hover:bg-beige focus:outline-none focus-visible:ring-2 focus-visible:ring-coffee-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/80 bg-white px-5 py-2.5 text-sm font-medium text-navy-700 transition hover:bg-gold/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:opacity-60;
   }
   .btn-disabled {
-    @apply inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-full border border-dashed border-sand bg-beige/60 px-5 py-2.5 text-sm font-medium text-coffee-500/70;
+    @apply inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-full border border-dashed border-gold/70 bg-white/70 px-5 py-2.5 text-sm font-medium text-navy-500/80;
   }
   .surface {
-    @apply rounded-3xl border border-sand/70 bg-white p-5 shadow-soft sm:p-6;
+    @apply rounded-3xl border border-frost bg-white p-5 shadow-soft sm:p-6;
   }
   .field {
-    @apply w-full rounded-xl border border-sand bg-cream px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-coffee-300 focus:outline-none focus:ring-2 focus:ring-coffee-300/40;
+    @apply w-full rounded-xl border border-frost bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:border-navy-300 focus:outline-none focus:ring-2 focus:ring-gold/50;
   }
   .label {
-    @apply mb-1.5 block text-sm font-medium text-coffee-900;
+    @apply mb-1.5 block text-sm font-medium text-navy-900;
   }
 }
 

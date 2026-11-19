@@ -10,9 +10,9 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <h1 className="text-3xl font-bold sm:text-4xl">Privacy notice</h1>
-      <p className="mt-2 text-sm text-charcoal/60">Last updated: {PRIVACY_POLICY_UPDATED}</p>
+      <p className="mt-2 text-sm text-ink/60">Last updated: {PRIVACY_POLICY_UPDATED}</p>
 
-      <div className="mt-8 space-y-8 text-charcoal/85">
+      <div className="mt-8 space-y-8 text-ink/85">
         <section>
           <h2 className="text-xl font-semibold">Who we are</h2>
           <p className="mt-2 text-sm leading-relaxed">
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
             <li>
               <strong>Other requests</strong> (to see, correct or delete your data if you cannot
               use your card page): email us at{' '}
-              <a className="text-coffee-600 underline" href={`mailto:${PRIVACY_CONTACT_EMAIL}`}>
+              <a className="text-navy-600 underline" href={`mailto:${PRIVACY_CONTACT_EMAIL}`}>
                 {PRIVACY_CONTACT_EMAIL}
               </a>
               .
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold">Questions or complaints</h2>
           <p className="mt-2 text-sm leading-relaxed">
             Write to{' '}
-            <a className="text-coffee-600 underline" href={`mailto:${PRIVACY_CONTACT_EMAIL}`}>
+            <a className="text-navy-600 underline" href={`mailto:${PRIVACY_CONTACT_EMAIL}`}>
               {PRIVACY_CONTACT_EMAIL}
             </a>{' '}
             and we will respond.

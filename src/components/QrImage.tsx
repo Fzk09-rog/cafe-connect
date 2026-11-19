@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 
-// Dark brown-charcoal on white keeps strong contrast so phones scan it easily.
+// Dark brown-ink on white keeps strong contrast so phones scan it easily.
 export const QR_DARK = '#2B2623'
 export const QR_LIGHT = '#FFFFFF'
 
