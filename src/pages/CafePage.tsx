@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MapPin, Phone, Clock, Gift, Sparkles, Share2, Loader2, ShieldCheck } from 'lucide-react'
+import { MapPin, Phone, Clock, Gift, Sparkles, Share2, Loader2, ShieldCheck, Trash2 } from 'lucide-react'
 import {
   fetchCafe,
   fetchOffers,
@@ -19,7 +19,7 @@ import RegistrationForm from '../components/RegistrationForm'
 import type { RegistrationInput } from '../components/RegistrationForm'
 import RecoverForm from '../components/RecoverForm'
 import CardTools from '../components/CardTools'
-import ComingSoon from '../components/ComingSoon'
+import GoogleWalletButton from '../components/GoogleWalletButton'
 import SectionTitle from '../components/SectionTitle'
 import NotFoundPage from './NotFoundPage'
 
@@ -213,23 +213,33 @@ export default function CafePage() {
                 membershipId={card.membership_code}
                 stamps={card.stamps}
                 stampsRequired={card.stamps_required}
+                footer={
+                  <>
+                    <GoogleWalletButton token={token} />
+                    <div className="mt-5 border-t border-gold/60 pt-4">
+                      <button
+                        type="button"
+                        onClick={removeCardFromDevice}
+                        className="inline-flex items-center gap-2 text-sm font-medium text-red-300 underline"
+                      >
+                        <Trash2 size={18} /> Remove card from this device
+                      </button>
+                    </div>
+                  </>
+                }
               />
               <p className="flex items-start gap-2 text-sm text-ink/65">
                 <ShieldCheck size={16} className="mt-0.5 shrink-0" />
                 Your card is saved in this browser. Show your membership ID at the counter to
                 collect stamps.
               </p>
-              <div className="flex flex-wrap gap-3">
-                <ComingSoon>Add to Apple Wallet</ComingSoon>
-                <ComingSoon>Add to Google Wallet</ComingSoon>
-                <button type="button" className="btn-secondary" onClick={removeCardFromDevice}>
-                  Remove card from this device
-                </button>
-              </div>
             </section>
             <CardTools
               card={card}
               token={token}
+              address={currentCafe.address}
+              phone={currentCafe.phone}
+              hours={currentCafe.opening_hours}
               onConsentChanged={(value) =>
                 setCard((current) => (current ? { ...current, marketing_consent: value } : current))
               }
@@ -334,29 +344,31 @@ export default function CafePage() {
           )}
         </section>
 
-        <section className="surface">
-          <h2 className="text-xl font-semibold">Visit us</h2>
-          <ul className="mt-3 space-y-3 text-sm text-ink/80">
-            {currentCafe.address && (
-              <li className="flex items-start gap-3">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-navy-500" />
-                {currentCafe.address}
-              </li>
-            )}
-            {currentCafe.phone && (
-              <li className="flex items-start gap-3">
-                <Phone size={18} className="mt-0.5 shrink-0 text-navy-500" />
-                {currentCafe.phone}
-              </li>
-            )}
-            {currentCafe.opening_hours && (
-              <li className="flex items-start gap-3">
-                <Clock size={18} className="mt-0.5 shrink-0 text-navy-500" />
-                {currentCafe.opening_hours}
-              </li>
-            )}
-          </ul>
-        </section>
+        {!card && (
+          <section className="surface">
+            <h2 className="text-xl font-semibold">Visit us</h2>
+            <ul className="mt-3 space-y-3 text-sm text-ink/80">
+              {currentCafe.address && (
+                <li className="flex items-start gap-3">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-navy-500" />
+                  {currentCafe.address}
+                </li>
+              )}
+              {currentCafe.phone && (
+                <li className="flex items-start gap-3">
+                  <Phone size={18} className="mt-0.5 shrink-0 text-navy-500" />
+                  {currentCafe.phone}
+                </li>
+              )}
+              {currentCafe.opening_hours && (
+                <li className="flex items-start gap-3">
+                  <Clock size={18} className="mt-0.5 shrink-0 text-navy-500" />
+                  {currentCafe.opening_hours}
+                </li>
+              )}
+            </ul>
+          </section>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 text-sm text-ink/60">
           <div>

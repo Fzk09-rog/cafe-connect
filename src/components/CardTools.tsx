@@ -1,17 +1,29 @@
 import { useState } from 'react'
-import { Link2, Trash2, BellRing, Loader2 } from 'lucide-react'
+import { Clock, Copy, CreditCard, Loader2, MapPin, Phone, Trash2 } from 'lucide-react'
 import { deleteMyMembership, forgetToken, setMarketingConsent } from '../lib/api'
 import type { MemberCard } from '../lib/api'
+import { deactivateGoogleWalletPass } from '../lib/wallet'
 import PushControl from './PushControl'
 
 interface CardToolsProps {
   card: MemberCard
   token: string | null
+  address: string | null
+  phone: string | null
+  hours: string | null
   onConsentChanged: (value: boolean) => void
   onDeleted: () => void
 }
 
-export default function CardTools({ card, token, onConsentChanged, onDeleted }: CardToolsProps) {
+export default function CardTools({
+  card,
+  token,
+  address,
+  phone,
+  hours,
+  onConsentChanged,
+  onDeleted,
+}: CardToolsProps) {
   const [linkMessage, setLinkMessage] = useState<string | null>(null)
   const [shownLink, setShownLink] = useState<string | null>(null)
   const [consentBusy, setConsentBusy] = useState(false)
@@ -53,6 +65,8 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
     setDeleting(true)
     setDeleteError(null)
     try {
+      // If the card was saved to Google Wallet, mark that pass inactive first.
+      await deactivateGoogleWalletPass(token)
       const ok = await deleteMyMembership(token)
       if (ok) {
         forgetToken(card.cafe_slug)
@@ -67,25 +81,33 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
     }
   }
 
+  const info = [
+    { icon: MapPin, text: address },
+    { icon: Phone, text: phone },
+    { icon: Clock, text: hours },
+  ].filter((item) => item.text)
+
   return (
     <section className="surface space-y-5">
-      <h2 className="text-xl font-semibold">Manage my card</h2>
+      <div>
+        <h2 className="flex items-center gap-3 text-xl font-semibold">
+          <CreditCard size={26} className="text-navy-700" aria-hidden="true" /> Manage my card
+        </h2>
+        <p className="mt-1 text-sm text-ink/70">
+          Send me offers and updates from {card.cafe_name}. You can unselect this at any time.
+        </p>
+      </div>
 
       <div>
-        <label className="flex items-start gap-3 text-sm">
+        <label className="flex items-center gap-3 text-sm font-medium text-navy-900">
           <input
             type="checkbox"
-            className="mt-0.5 h-4 w-4 accent-navy-600"
+            className="h-5 w-5 rounded accent-navy-700"
             checked={card.marketing_consent}
             disabled={consentBusy || !token}
             onChange={(e) => changeConsent(e.target.checked)}
           />
-          <span className="flex items-start gap-2">
-            <BellRing size={16} className="mt-0.5 shrink-0 text-navy-500" />
-            <span>
-              Send me offers and updates from {card.cafe_name}. You can switch this off any time.
-            </span>
-          </span>
+          Send me offers and updates
         </label>
         {consentError && <p className="mt-2 text-sm text-red-700">{consentError}</p>}
       </div>
@@ -94,7 +116,7 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
 
       <div>
         <button type="button" className="btn-secondary" onClick={copyPrivateLink} disabled={!token}>
-          <Link2 size={16} /> Copy my private card link
+          <Copy size={16} /> Copy my private card link
         </button>
         {linkMessage && <p className="mt-2 text-sm text-ink/70">{linkMessage}</p>}
         {shownLink && (
@@ -110,7 +132,7 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
         </p>
       </div>
 
-      <div className="border-t border-frost/70 pt-4">
+      <div className="border-t border-frost pt-4">
         {!confirming ? (
           <button
             type="button"
@@ -147,6 +169,20 @@ export default function CardTools({ card, token, onConsentChanged, onDeleted }: 
           </div>
         )}
       </div>
+
+      {info.length > 0 && (
+        <div className="grid gap-4 border-t border-frost pt-4 text-sm text-navy-900 sm:grid-cols-3 sm:gap-0">
+          {info.map(({ icon: Icon, text }, index) => (
+            <div
+              key={index}
+              className={`flex items-start gap-3 sm:px-4 ${index > 0 ? 'sm:border-l sm:border-frost' : 'sm:pl-0'}`}
+            >
+              <Icon size={22} className="mt-0.5 shrink-0 text-navy-700" aria-hidden="true" />
+              <span>{text}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

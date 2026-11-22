@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom'
-import { LayoutGrid } from 'lucide-react'
+import { ChevronRight, LayoutGrid } from 'lucide-react'
 import Logo from './Logo'
 import Waves from './Waves'
 import { useAuth } from '../lib/auth'
@@ -19,7 +19,7 @@ export default function SiteLayout() {
           {/* Only people who are signed in see this. Staff reach the login page with /login. */}
           {session && (
             <Link to="/dashboard" className="btn-secondary !px-4 !py-2">
-              <LayoutGrid size={15} /> Dashboard
+              <LayoutGrid size={15} /> Dashboard <ChevronRight size={15} />
             </Link>
           )}
         </div>
@@ -30,7 +30,7 @@ export default function SiteLayout() {
       </main>
 
       <footer className="no-print relative z-10 border-t border-frost/80">
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 py-6 pl-28 pr-4 text-sm text-navy-700/80 sm:flex-row sm:items-center sm:justify-between sm:pl-48 sm:pr-6">
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 py-6 pl-4 pr-28 text-sm text-navy-700/80 sm:flex-row sm:items-center sm:justify-between sm:pl-48 sm:pr-6">
           <span>
             © {new Date().getFullYear()} {SITE_NAME}
           </span>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Coffee, Crown, X } from 'lucide-react'
 import QrImage from './QrImage'
 
@@ -9,6 +10,7 @@ interface MembershipCardProps {
   stamps: number
   stampsRequired: number
   isPreview?: boolean
+  footer?: ReactNode
 }
 
 export default function MembershipCard({
@@ -18,6 +20,7 @@ export default function MembershipCard({
   stamps,
   stampsRequired,
   isPreview = false,
+  footer,
 }: MembershipCardProps) {
   const slots = Array.from({ length: stampsRequired }, (_, i) => i)
   const [enlarged, setEnlarged] = useState(false)
@@ -43,6 +46,14 @@ export default function MembershipCard({
           <path d="M300 0 V150 C 250 130 205 70 175 0 Z" fill="#1B2F7E" fillOpacity="0.55" />
           <path d="M300 30 C 230 50 190 120 110 175" fill="none" stroke="#E3A92B" strokeOpacity="0.45" strokeWidth="1.5" />
           <path d="M300 55 C 235 70 205 130 150 190" fill="none" stroke="#E3A92B" strokeOpacity="0.25" strokeWidth="1.2" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 120 120"
+          className="pointer-events-none absolute -left-1 -top-1 h-24 w-24"
+        >
+          <path d="M0 96 C 8 40 40 8 96 0" fill="none" stroke="#E3A92B" strokeOpacity="0.75" strokeWidth="2" />
+          <path d="M0 72 C 6 32 32 6 72 0" fill="none" stroke="#E3A92B" strokeOpacity="0.35" strokeWidth="1.2" />
         </svg>
         <svg
           aria-hidden="true"
@@ -114,6 +125,8 @@ export default function MembershipCard({
             ))}
           </div>
         </div>
+
+        {footer && <div className="relative mt-6">{footer}</div>}
       </div>
 
       {enlarged && (

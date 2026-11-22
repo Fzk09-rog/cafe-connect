@@ -4,6 +4,7 @@ import { Camera, Coffee, Gift, Loader2 } from 'lucide-react'
 import { addStamp, lookupMember, redeemReward, stampErrorMessage } from '../../lib/dashboardApi'
 import type { MemberStatus, StampResult } from '../../lib/dashboardApi'
 import QrScanner from '../../components/QrScanner'
+import { updateGoogleWalletPass } from '../../lib/wallet'
 import { useOwner } from './OwnerLayout'
 
 const CODE_PATTERN = /^CC-[A-Z0-9]{8}$/
@@ -19,7 +20,11 @@ export default function StampDesk() {
 
   const activeCode = (member?.membership_code ?? code).trim().toUpperCase()
 
-  async function run(action: () => Promise<StampResult>, onOk: (r: MemberStatus & { status: string }) => string) {
+  async function run(
+    action: () => Promise<StampResult>,
+    onOk: (r: MemberStatus & { status: string }) => string,
+    afterSave?: () => void,
+  ) {
     if (busy) return
     setBusy(true)
     setProblem(null)
@@ -31,6 +36,7 @@ export default function StampDesk() {
       } else {
         setMember({ ...result, membership_code: result.membership_code ?? activeCode })
         setMessage(onOk(result))
+        afterSave?.()
       }
     } catch {
       setProblem('Something went wrong. Please check your connection and try again.')
@@ -72,6 +78,9 @@ export default function StampDesk() {
         r.reward_ready
           ? `Added ${r.added ?? count} stamp${(r.added ?? count) === 1 ? '' : 's'}. The card is full, so offer the reward!`
           : `Added ${r.added ?? count} stamp${(r.added ?? count) === 1 ? '' : 's'} for ${r.customer_name}.`,
+      () => {
+        void updateGoogleWalletPass(cafe.id, activeCode)
+      },
     )
   }
 
@@ -79,6 +88,9 @@ export default function StampDesk() {
     run(
       () => redeemReward(cafe.id, activeCode),
       (r) => `Reward redeemed for ${r.customer_name}. Stamps reset to ${r.stamps}.`,
+      () => {
+        void updateGoogleWalletPass(cafe.id, activeCode)
+      },
     )
   }
 
